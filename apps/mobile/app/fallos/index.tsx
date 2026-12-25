@@ -9,6 +9,9 @@ import { Body, Small, Title } from '../../src/ui/text'
 import { Out } from '../../src/ui/button'
 import { Meta } from '../../src/ui/meta'
 
+/** "Jornadas 1 a 15", or the list when there are gaps. */
+const rounds = (list: number[]) => (list.length === list.at(-1)! - list[0]! + 1 ? `Jornadas ${list[0]} a ${list.at(-1)}` : `Jornadas ${list.join(', ')}`)
+
 type Which = 'wrong' | 'split' | 'all'
 
 export default function Rulings() {
@@ -29,7 +32,7 @@ export default function Rulings() {
         <Body>
           Cinco personas revisan cada semana las jugadas clave de la Premier: tres exjugadores o exentrenadores, alguien de la liga y alguien de los árbitros. Estos son sus votos, no los nuestros.
         </Body>
-        <Small>{`Jornadas ${RULINGS.rounds.join(', ')} de ${RULINGS.season}. Las que faltan no están publicadas en el mismo formato. Resumen nuestro de los documentos de la liga.`}</Small>
+        <Small>{`${rounds(RULINGS.rounds)} de ${RULINGS.season}, sin los fueras de juego. Es un resumen nuestro de los documentos de la liga.`}</Small>
       </Zone>
       <Rod<Which>
         name="Qué fallos ver"

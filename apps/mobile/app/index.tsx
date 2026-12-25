@@ -94,7 +94,7 @@ export default function Home() {
       <Zone style={{ maxWidth: 680 }}>
         <Ask>¿Y cuánto acierta?</Ask>
         <Body>
-          Con los hechos claros da la misma decisión que el panel oficial de la Premier League en 232 de 234 jugadas de esta temporada. Mirando solo el video, en cambio, acertó 1 de 5. Por eso pregunta.
+          {`Con los hechos claros da la misma decisión que el panel oficial de la Premier League en ${RULINGS.measured.agrees} de ${RULINGS.measured.checked} jugadas de esta temporada. Mirando solo el video, en cambio, acertó 1 de 5. Por eso pregunta.`}
         </Body>
         <Link href="/como-funciona" style={styles.more}>Cómo lo medí</Link>
       </Zone>

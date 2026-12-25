@@ -44,5 +44,21 @@ export interface RulingsFile {
   rounds: number[]
   /** How often each fact shows up in these plays: the starting odds when nobody has answered anything. */
   prior: Belief
+  measured: Measured
   rulings: OfficialRuling[]
+}
+
+/** How the program did against the panel. It is worked out again every time the file is built, so nobody writes it by hand. */
+export interface Measured {
+  /** Plays whose ruling says enough to work with, and those where both reach the same conclusion. */
+  checked: number
+  agrees: number
+  /** Calls the panel considered wrong, and those the program also finds wrong. */
+  wrong: number
+  found: number
+  /** The same plays starting only with the place and the kind of play, and after at most four more answers. */
+  withoutAsking: number
+  asking: number
+  /** Answers it needs on average after the first two. */
+  questions: number
 }

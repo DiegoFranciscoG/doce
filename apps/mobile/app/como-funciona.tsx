@@ -2,8 +2,10 @@ import { Out } from '../src/ui/button'
 import { Table, Zone } from '../src/ui/table'
 import { Ask, Body, Small, Strong, Title } from '../src/ui/text'
 import { Meta } from '../src/ui/meta'
+import { RULINGS } from '../src/play'
 
 const wide = { maxWidth: 700 }
+const m = RULINGS.measured
 
 export default function HowItWorks() {
   return (
@@ -16,17 +18,18 @@ export default function HowItWorks() {
         </Body>
       </Zone>
       <Zone style={wide}>
-        <Ask>El reglamento: 232 de 234</Ask>
+        <Ask>{`El reglamento: ${m.agrees} de ${m.checked}`}</Ask>
         <Body>
-          Le di los hechos que describe el panel oficial de la Premier League en 234 jugadas de esta temporada. En 232 llegó a la misma conclusión sobre si el árbitro acertó, y encontró 32 de los 33 errores. Las dos en que no coincide fueron de voto dividido.
+          {`Le di los hechos que describe el panel oficial de la Premier League en ${m.checked} jugadas de esta temporada. En ${m.agrees} llegó a la misma conclusión sobre si el árbitro acertó, y encontró ${m.found} de los ${m.wrong} errores.`}
         </Body>
         <Body>También da la decisión oficial en las 117 situaciones del manual de la federación española.</Body>
+        <Body>Las jornadas 1, 2, 4 y 5 las cargué cuando el reglamento ya estaba terminado: coincidió en las 80 jugadas.</Body>
         <Small>Los hechos los pasé a mano desde los documentos, sabiendo el resultado. Esto prueba el reglamento, no la lectura del video.</Small>
       </Zone>
       <Zone style={wide}>
         <Ask>Las preguntas: unas cuatro</Ask>
         <Body>
-          Pregunto primero dónde fue y qué pasó. Después, solo lo que más cambiaría la decisión. Simulando las respuestas con esas mismas jugadas, con dos o tres preguntas más se llega a las mismas 232. Sin ninguna respuesta más, a 128.
+          {`Pregunto primero dónde fue y qué pasó. Después, solo lo que más cambiaría la decisión. Simulando las respuestas con esas mismas jugadas, con dos o tres más se llega a ${m.asking}. Sin ninguna más, a ${m.withoutAsking}.`}
         </Body>
       </Zone>
       <Zone style={wide}>

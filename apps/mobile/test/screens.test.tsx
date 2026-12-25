@@ -54,9 +54,9 @@ describe('rating a play by hand', () => {
 describe('official rulings', () => {
   test('starts with the calls the panel considered wrong and filters by team', async () => {
     show(<Rulings />)
-    expect(page.getByText('33 jugadas')).toBeTruthy()
+    expect(page.getByText('42 jugadas')).toBeTruthy()
     await pick('Qué fallos ver', 'Todas')
-    expect(page.getByText('246 jugadas')).toBeTruthy()
+    expect(page.getByText('328 jugadas')).toBeTruthy()
     await userEvent.click(page.getByRole('button', { name: 'Arsenal' }))
     const count = RULINGS.rulings.filter((r) => r.home === 'ARS' || r.away === 'ARS').length
     expect(page.getByText(`${count} jugadas`)).toBeTruthy()

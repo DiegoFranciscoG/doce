@@ -9,10 +9,10 @@ export function toBelief(r: OfficialRuling): Belief | null {
   const penalty = r.call === 'penaltyGiven' || r.call === 'penaltyNotGiven'
   const goal = r.call === 'goalGiven' || r.call === 'goalDisallowed'
   const b: Belief = {
-    place: penalty && !has('fuera') ? { area: 1 } : { outside: 1 },
+    place: (penalty || has('area')) && !has('fuera') ? { area: 1 } : { outside: 1 },
     side: goal ? { attacking: 1 } : { defending: 1 },
     chance: has('ocasion_si') ? { obvious: 1 } : has('cobertura') || has('ataque') ? { promising: 1 } : { none: 1 },
-    booked: r.call === 'secondYellow' ? { yes: 1 } : { no: 1 },
+    booked: r.call === 'secondYellow' || has('amonestado') ? { yes: 1 } : { no: 1 },
   }
 
   if (r.about === 'mano') {
@@ -26,7 +26,7 @@ export function toBelief(r: OfficialRuling): Belief | null {
     return b
   }
 
-  const actions = { agarre: 'hold', empujon: 'push', golpe: 'arm', pelo: 'violence' } as const
+  const actions = { agarre: 'hold', empujon: 'push', golpe: 'arm', pelo: 'violence', simulacion: 'simulation' } as const
   b.action = { [has('sin_disputa') ? 'violence' : (actions[r.about as keyof typeof actions] ?? 'challenge')]: 1 }
   if (has('cara') && r.about !== 'golpe') b.action = { arm: 1 }
 

@@ -226,6 +226,44 @@
 6|LIV|MCI|61:34|SY|entrada|Gravenberch|Doku|4|1|N|5|0|ataque|Cortó un ataque prometedor
 6|COV|NEW|3:51|PG|entrada|Hornicek|Cherif|5|0|N|5|0|claro|Falta clara del arquero
 6|COV|NEW|31:35|PN|mano|Rudoni||5|0|N|5|0|brazo_ok|Brazo dentro del cuerpo
+5|BRE|CHE|1:42|PN|entrada|Fofana|Schade|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+5|BRE|CHE|75:38|PN|entrada|Sangare|Barco|5|0|N|5|0|leve|Contacto esperable al tapar un remate
+5|TOT|AVL|33:27|PN|mano|Wan-Bissaka||5|0|N|5|0|hombro,cerca|Le dio en la zona permitida y de cerca
+5|EVE|IPS|66:16|SY|simulacion|Fatawu||5|0|N|5|0|sin|Segunda amarilla por fingir la falta
+5|BHA|ARS|52:15|PN|entrada|Calafiori|Kadioglu|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+5|NEW|HUL|15:57|PN|entrada|Giles|Murphy|5|0|N|5|0|balon,leve|Ganó la pelota, con contacto menor
+5|NEW|HUL|38:53|RN|entrada|Belloumi|Willock|5|0|N|5|0|tem|Temeraria: amarilla y no roja
+5|NEW|HUL|44:41|PG|entrada|Thomas|Murphy|3|2|N|5|0|claro|Estiró la pierna y tocó el pie del rival; panel dividido
+5|NFO|COV|84:35|PN|entrada|Onyeka|Gibbs-White|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+5|NFO|COV|85:56|GG|entrada|Jesus|Yirenkyi|1|4|S|4|1|claro|Pisó el talón del rival en la jugada previa al gol
+5|MCI|SUN|6:41|PN|mano|Guehi||5|0|N|5|0|brazo_ok|Brazos en la posición esperada
+5|MCI|SUN|42:41|GG|mano|Guehi||4|1|N|4|1|brazo_ok|No fue a propósito y no marcó el que la tocó
+5|MCI|SUN|54:33|PN|mano|Anderson||3|2|N|4|1|rebote,cerca|Desvío previo y de cerca; dos vieron mover el brazo a propósito
+5|MCI|SUN|78:54|PN|entrada|Methalie|Semenyo|5|0|N|5|0|mutuo,leve|Los dos disputaban, contacto por debajo del umbral
+5|LEE|CRY|28:12|PN|mano|Mitchell||5|0|N|5|0|brazo_ok|Brazos en la posición esperada
+5|LEE|CRY|69:59|PN|entrada|Ampadu|Kamada|5|0|N|5|0|balon|Ganó la pelota
+5|FUL|MUN|85:24|PN|mano|Bassey||5|0|N|5|0|brazo_ok,cerca|Brazos dentro de la línea del cuerpo y de cerca
+4|LIV|FUL|10:29|PN|entrada|Alisson|King|4|1|N|5|0|leve|Poco contacto; el atacante ya había pasado la pelota
+4|LIV|FUL|64:00|PN|mano|Robinson||5|0|N|5|0|brazo_ok|Brazos en la posición esperada
+4|LIV|FUL|73:08|PN|entrada|Bassey|Mac Allister|5|0|N|5|0|sin|No hubo contacto
+4|CRY|IPS|33:35|RG|entrada|Disasi|Clarke|5|0|N|5|0|fuerza|Llegó a velocidad y con los tapones altos
+4|BOU|BRE|45+6|PN|mano|Truffert||5|0|N|5|0|apoyo,rebote|Desvío previo y le dio en el brazo de apoyo
+4|AVL|NFO|78:04|PN|mano|Lindelof||5|0|N|5|0|brazo_ok|Brazos en la posición esperada
+4|CHE|HUL|90+3|PN|mano|Ajayi||5|0|N|5|0|brazo_ok,cerca|Brazo propio de la carrera y pelota de muy cerca
+4|SUN|ARS|33:40|PN|entrada|Brobbey|Calafiori|4|1|N|4|1|leve|El contacto no llegó al umbral de penal
+4|SUN|ARS|53:28|PG|agarre|Konsa|Ballard|0|5|N|3|2|claro,buscado|El atacante agarró y se llevó al defensor al suelo
+4|SUN|ARS|75:44|PN|entrada|Tzolis|Mukiele|5|0|N|5|0|leve|Contacto por debajo del umbral de falta
+4|SUN|ARS|90+5|PG|entrada|Mandava|Saka|5|0|N|5|0|claro|Primero lo agarró y después lo derribó dentro del área
+4|SUN|ARS|90+5|SY|entrada|Mandava|Saka|5|0|N|5|0|claro,ocasion_si,area|Buscaba la pelota, así que amarilla; ya tenía una
+4|COV|BHA|51:49|RG|golpe|Awoniyi|De Cuyper|5|0|N|5|0|cara,fuerza,sin_disputa|Golpe con el brazo a la cara sin disputar la pelota
+4|COV|BHA|67:49|PG|entrada|Thomas|Kostoulas|5|0|N|5|0|claro,nobalon|Entró por la espalda y no ganó la pelota
+4|MUN|MCI|21:55|PN|entrada|Fernandez|Tielemans|5|0|N|5|0|balon|El defensor ganó la pelota
+4|MUN|MCI|22:15|RG|golpe|Foden|Fernandes|3|2|N|5|0|fuerza,sin_disputa|Empujón con la pierna como represalia; panel dividido por la fuerza
+4|MUN|MCI|22:15|RN|entrada|Fernandes|Foden|5|0|N|5|0|tem|Todos lo dejaron en amarilla
+4|MUN|MCI|78:56|PN|entrada|Maguire|Fernandez|5|0|N|5|0||El panel respaldó la decisión sin más detalle
+4|LEE|NEW|0:47|PN|mano|Fernandez-Pardo||5|0|N|5|0|brazo_ok|Posición esperada y sin mover el brazo a la pelota
+4|LEE|NEW|42:53|RN|golpe|Calvert-Lewin|Botman|5|0|N|5|0|leve|Protegía su espacio sin ir hacia el rival
+4|LEE|NEW|63:58|PN|entrada|Muharemovic|Barnes|4|1|N|4|1|leve|El contacto no llegó al umbral de falta
 3|IPS|LIV|44:56|PN|entrada|Fatawu|Gakpo|4|1|N|5|0|leve|Contacto después de soltar la pelota
 3|NEW|BOU|27:31|RN|entrada|Elanga|Silva|5|0|N|5|0|tem|Temeraria, sin llegar a juego brusco grave
 3|BRE|SUN|4:53|PN|agarre|Meunier|Collins|5|0|N|5|0|agarre_breve|Contacto inicial sin agarre con impacto
@@ -244,3 +282,47 @@
 3|EVE|MUN|34:28|PN|entrada|Johnson|Martinez|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
 3|EVE|MUN|60:56|PN|entrada|Tarkowski|Cunha|5|0|N|5|0|balon|Ganó la pelota limpiamente
 3|ARS|CHE|4:19|RN|entrada|Gabriel|Martinez|5|0|N|5|0|mutuo|Varios peleaban una pelota suelta
+2|CRY|MCI|5:59|PN|mano|Strand Larsen||5|0|N|5|0|rebote|La pelota le dio en el muslo y de ahí al brazo
+2|LIV|NFO|67:43|PG|entrada|Alisson|Williams|2|3|N|5|0|balon,leve|Contacto por la inercia al tapar la pelota; panel dividido
+2|BOU|EVE|17:07|PN|agarre|Tavernier|Tarkowski|5|0|N|5|0|mutuo,leve|Agarre de los dos por debajo del umbral
+2|BOU|EVE|54:09|PN|entrada|Hill|Dewsbury-Hall|5|0|N|5|0|mutuo|Choque entre los dos, sin falta
+2|BOU|EVE|73:55|PN|mano|Scott||5|0|N|5|0|brazo_ok|Brazo en posición justificada
+2|COV|HUL|23:01|PN|entrada|Thomas|Stroud|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+2|TOT|NEW|46:44|PN|entrada|Thiaw|Marmoush|4|1|N|5|0|leve|Disputa genuina con algo de contacto
+2|TOT|NEW|84:20|PN|mano|Botman||5|0|N|5|0|brazo_ok|Brazo al costado, en la posición esperada
+2|CHE|BHA|69:20|RN|ocasion|Dunk|Pedro|5|0|N|5|0|claro,cobertura|Abierto, lejos del arco y con otro defensor
+2|LEE|BRE|65:20|PN|mano|Kayode||5|0|N|5|0|brazo_ok|Brazo dentro de la línea del cuerpo al girar
+2|LEE|BRE|65:37|PN|entrada|Bogle|Schade|1|4|N|3|2|claro|Pisó el pie del rival; no fue error claro para el VAR
+2|MUN|IPS|35:59|RN|entrada|Fatawu|Mbuemo|5|0|N|5|0|tem|Baja y temeraria, sin fuerza excesiva
+2|MUN|IPS|42:34|PN|empujon|O'Shea|Tielemans|5|0|N|5|0|leve|Apoyó el brazo en la espalda, muy lejos del umbral
+2|MUN|IPS|55:55|GG|mano|Maguire||4|1|N|4|1|brazo_ok|Contacto accidental y la metió otro; uno la vio deliberada
+2|MUN|IPS|58:36|PG|entrada|Greaves|Cunha|5|0|N|5|0|claro,ocasion_si|Falta clara a quien se iba solo; amarilla por buscar la pelota
+2|AVL|ARS|35:13|RN|entrada|Tzolis|McGinn|5|0|N|||leve|No cortó el ataque: ni siquiera era amarilla
+2|AVL|ARS|40:14|PN|entrada|Torres|Calafiori|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+2|AVL|ARS|53:43|PG|entrada|Maatsen|Saka|0|5|S|5|0|claro,fuera|La falta fue justo fuera del área
+2|AVL|ARS|66:48|PN|entrada|Kamara|Havertz|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+2|AVL|ARS|67:54|PN|entrada|White|Maatsen|5|0|N|5|0|leve|Contacto por debajo del umbral de penal
+2|AVL|ARS|90+7|PN|entrada|Maatsen|Guimaraes|0|5|N|0|5|claro,nobalon,tem|Contacto claro en la pierna de apoyo sin tocar la pelota
+2|AVL|ARS|90+7|RN|entrada|Maatsen|Guimaraes|0|5|N|||tem,amonestado,area|Temeraria: tocaba la segunda amarilla
+1|ARS|COV|37:21|PN|mano|Van Ewijk||5|0|N|5|0|brazo_ok|Brazos dentro de la línea del cuerpo
+1|HUL|MUN|74:35|PN|mano|Mazraoui||5|0|N|5|0|brazo_ok,cerca|De cerca y con los brazos propios de un bloqueo
+1|EVE|CRY|23:57|PN|entrada|Canvot|Branthwaite|5|0|N|5|0||Había fuera de juego antes; sin eso era penal
+1|EVE|CRY|41:42|PN|mano|Richards||5|0|N|5|0|rebote|Le rebotó en su propio cuerpo antes del brazo
+1|NFO|LEE|16:42|RN|entrada|Aina|Justin|5|0|N|5|0|tem|Baja y con poco contacto: amarilla y no roja
+1|IPS|SUN|64:41|PN|mano|Xhaka||5|0|N|5|0|brazo_ok|Brazos esperables al agacharse a cabecear
+1|BRE|TOT|3:10|PN|mano|Gallagher||5|0|N|5|0|brazo_ok,cerca|Brazo justificado y rival muy cerca
+1|BRE|TOT|46:56|PN|agarre|Senesi|Collins|5|0|N|5|0|leve,buscado|Tirón leve; el atacante buscó el contacto
+1|BRE|TOT|52:45|PN|mano|Van Hecke||5|0|N|5|0|brazo_ok,cerca|Brazos pegados y pelota de cerca
+1|BRE|TOT|52:49|PG|entrada|Bentancur|Schade|5|0|N|5|0|claro|Contacto por la espalda que llega a penal
+1|BHA|AVL|30:32|GG|entrada|Ayari|Gomes|5|0|N|5|0|leve|No hubo falta antes del gol
+1|BHA|AVL|37:20|RN|golpe|Gomes|Rutter|0|5|S|5|0|fuerza,sin_disputa|Pateó al rival cuando la pelota ya no estaba
+1|BHA|AVL|53:37|PN|mano|Torres||5|0|N|5|0|brazo_ok|Brazos propios de la disputa por alto
+1|BHA|AVL|78:53|PN|entrada|McGinn|Osman|1|4|N|3|2|claro,nobalon|Se cruzó y tocó al rival sin jugar la pelota
+1|MCI|BOU|27:20|PN|entrada|Smith|Semenyo|5|0|N|5|0|leve|Contacto mínimo
+1|MCI|BOU|45+0|PN|entrada|Scott|Lewis|5|0|N|5|0|leve|Contacto mínimo
+1|NEW|LIV|23:40|PN|entrada|Jacquet|Osula|5|0|N|5|0|balon,leve|Jugó la pelota y el contacto fue el esperable
+1|NEW|LIV|77:12|PN|mano|Thiaw||5|0|N|5|0|brazo_ok|Brazos justificados al costado
+1|NEW|LIV|90+5|PG|entrada|Hall|Munoz|5|0|N|5|0|claro,nobalon|Se cruzó y tocó al rival, no la pelota
+1|FUL|CHE|4:04|RN|ocasion|Colwill|Bobb|5|0|N|5|0|claro,ataque,sin_control|La pelota se iba lejos del arco: amarilla
+1|FUL|CHE|11:14|RN|entrada|Lavia|Bassey|5|0|N|5|0|tem|Baja y temeraria, sin fuerza de roja
+1|FUL|CHE|18:52|PN|mano|Robinson||4|1|N|4|1|rebote|Le dio en la cabeza antes que en el brazo

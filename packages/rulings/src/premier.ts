@@ -13,7 +13,11 @@ const KIND: Record<string, CallKind> = {
 const BASE = 'https://resources.premierleague.pulselive.com/premierleague/document/2026/'
 /** The table each round was read from. */
 export const SOURCES: Record<string, string> = {
+  '1': `${BASE}09/01/8dccf360-66f1-48c8-a8ea-d24e2f5ed3ae/2026-27-KMI-Panel-Matchweek-1.pdf`,
+  '2': `${BASE}09/08/fb9baf79-2494-4e7a-b413-cdb8afb950ae/2026-27-KMI-Match-Round-2-decisions.pdf`,
   '3': `${BASE}09/15/97cb02ab-c91e-47b9-b425-a498cae9146c/2026-27-KMI-Match-Round-3-decisions.pdf`,
+  '4': `${BASE}09/22/0df3c19a-ca6e-43f8-a9b3-7c26afb5ee0b/2026-27-KMI-Panel-Match-Round-4-decisions.pdf`,
+  '5': `${BASE}09/30/04796440-8d98-4d21-bd03-c57c8be43ae7/2026-27-KMI-Match-Round-5-decisions-a.pdf`,
   '6': `${BASE}10/19/02e24efa-f88b-4400-83ad-b3dbdfa30004/2026-27-KMI-Match-Round-6-decisions.pdf`,
   '7': `${BASE}10/27/21fd5fed-34a0-44b2-b0f1-4e09d1ab937a/2026-27-KMI-Match-Round-7.pdf`,
   '8': `${BASE}11/03/e73d1770-d562-4fdb-83f3-23fb576a2932/2026-27-KMI-Match-Round-8-decisions.pdf`,
@@ -42,7 +46,7 @@ export function parsePremier(text: string, season = '2026-27'): OfficialRuling[]
       const onField = { right: Number(right), wrong: Number(wrong) }
       if (onField.right + onField.wrong !== 5) throw new SyntaxError(`Line ${i + 1}: the panel has five members`)
       return {
-        id: `pl-${season}-${round}-${home}-${away}-${minute}-${about}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        id: `pl-${season}-${round}-${home}-${away}-${minute}-${about}-${kind}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
         body: 'premier-kmi',
         competition: 'ENG1',
         season,

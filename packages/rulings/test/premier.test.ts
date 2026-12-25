@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import type { CompetitionFile } from '@doce/competitions'
-import { callWasRight, check, interviewAll, officialPrior, parsePremier, PREMIER_CLUBS } from '../src/index.ts'
+import { callWasRight, check, interviewAll, measure, officialPrior, parsePremier, PREMIER_CLUBS, type RulingsFile } from '../src/index.ts'
 
 const rulings = parsePremier(readFileSync(new URL('../data/premier-2026-27.psv', import.meta.url), 'utf8'))
 
@@ -16,21 +16,26 @@ test('ids are unique', () => {
   expect(new Set(rulings.map((r) => r.id)).size).toBe(rulings.length)
 })
 
-test('the rulebook agrees with the panel in 232 of the 234 plays that come with facts', () => {
-  const checked = rulings.map(check).filter((c) => c.agrees !== null)
-  expect(checked).toHaveLength(234)
-  expect(checked.filter((c) => c.agrees)).toHaveLength(232)
+test('the rulebook agrees with the panel in 312 of the 314 plays that come with facts', () => {
+  expect(measure(rulings)).toMatchObject({ checked: 314, agrees: 312, wrong: 42, found: 41, asking: 312 })
 })
 
-test('it finds 32 of the 33 calls the panel considered wrong', () => {
-  const wrong = rulings.map(check).filter((c) => c.agrees !== null && !callWasRight(c.ruling))
-  expect(wrong).toHaveLength(33)
-  expect(wrong.filter((c) => c.agrees)).toHaveLength(32)
+test('it had already been finished when rounds 1, 2, 4 and 5 were added, and it agrees in all of them', () => {
+  const later = rulings.filter((r) => ['1', '2', '4', '5'].includes(r.round)).map(check).filter((c) => c.agrees !== null)
+  expect(later).toHaveLength(80)
+  expect(later.filter((c) => !c.agrees).map((c) => c.ruling.id)).toEqual([])
+  expect(later.filter((c) => !callWasRight(c.ruling))).toHaveLength(9)
+})
+
+test('the published file is the one these rulings give', () => {
+  const file = JSON.parse(readFileSync(new URL('../data/rulings.json', import.meta.url), 'utf8')) as RulingsFile
+  expect(file.rulings).toEqual(rulings)
+  expect(file.measured).toEqual(measure(rulings))
 })
 
 test('the starting odds come from the same plays', () => {
   const { belief, count } = officialPrior(rulings)
-  expect(count).toBe(234)
+  expect(count).toBe(314)
   expect(belief.contact!.clear).toBeGreaterThan(belief.contact!.light!)
 })
 
@@ -39,8 +44,8 @@ test('a line that cannot be trusted stops the reading', () => {
   expect(() => parsePremier('15|FUL|BRE|2:20|PN|entrada|A|B|4|0|N|5|0|leve|x')).toThrow(/five members/)
 })
 
-test('with the place, the kind of play and at most four more answers it reaches the same 232', () => {
+test('with the place, the kind of play and at most four more answers it reaches the same 312', () => {
   const { agree, total, questions } = interviewAll(rulings, 4)
-  expect([agree, total]).toEqual([232, 234])
+  expect([agree, total]).toEqual([312, 314])
   expect(questions).toBeLessThan(3)
 })

@@ -15,7 +15,7 @@ import { Ask, Body, Small, Strong, Title } from './text'
 const BAND = { green: COLOR.green, orange: COLOR.orange, red: COLOR.red } as const
 
 /** The decision, the call compared with it, the rules behind it and what would change it. */
-export function VerdictView({ verdict, call, belief, hide }: { verdict: Verdict; call: Call; belief: Belief; hide?: string }) {
+export function VerdictView({ verdict, call, belief, hide, beside }: { verdict: Verdict; call: Call; belief: Belief; hide?: string; beside?: boolean }) {
   const wall = useWall()
   const best = verdict.best
   const others = verdict.options.slice(1).filter((o) => o.probability >= 0.05).slice(0, 3)
@@ -51,7 +51,7 @@ export function VerdictView({ verdict, call, belief, hide }: { verdict: Verdict;
       {checked && (
         <Zone>
           <Ask>{reviewTitle(checked)}</Ask>
-          <Beads level={checked.level} band={checked.band} overhang={wall + 16} />
+          <Beads level={checked.level} band={checked.band} overhang={beside ? 0 : wall + 16} />
           <Strong style={{ color: BAND[checked.band] }}>{`Nivel ${checked.level} de 10`}</Strong>
           <Body>{reviewText(checked)}</Body>
           <Small>

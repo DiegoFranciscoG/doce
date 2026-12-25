@@ -50,7 +50,7 @@ export function CameraSearch() {
     <Zone>
       <Ask>Mírala desde otra cámara</Ask>
       {!match.home ? (
-        <Body>Elige arriba el partido y busco otros videos de la jugada.</Body>
+        <Body>Elige el partido y busco otros videos de la jugada.</Body>
       ) : state !== 'done' ? (
         <>
           <Body>{`Busco «${words}» en videos publicados desde el día del partido.`}</Body>

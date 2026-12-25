@@ -50,7 +50,7 @@ export default function PlayScreen() {
   }
 
   const viewer = (
-    <View style={[{ gap: 26 }, wide && styles.side]}>
+    <View style={{ gap: 26 }}>
       {play.link && (
         <Zone>
           <Embed src={play.link.embed} link={play.link.url} title="Video de la jugada" tall={play.link.network === 'tiktok' || play.link.network === 'instagram'} />
@@ -116,7 +116,7 @@ export default function PlayScreen() {
   )
 
   const questions = (
-    <View style={[{ gap: 38 }, wide && styles.main]}>
+    <View style={styles.stack}>
       {flow.questions.map((name, i) => (
         <QuestionRod key={name} name={name} kit={kit} value={facts[name] ?? null} onAnswer={(v) => play.answer(name, v)} skippable={i > 1} overhang={wide ? 0 : wall + 16} />
       ))}
@@ -129,18 +129,23 @@ export default function PlayScreen() {
       </Zone>
 
       <MatchPicker />
+    </View>
+  )
 
+  const outcome = (
+    <View style={styles.stack}>
       {flow.done ? (
-        <VerdictView verdict={flow.verdict} call={call} belief={belief} />
+        <VerdictView verdict={flow.verdict} call={call} belief={belief} beside={wide} />
       ) : (
         <Body>{`Responde ${flow.questions.length === 1 ? 'dónde y qué pasó' : 'la pregunta que falta'} y sale la decisión.`}</Body>
       )}
-      {flow.done && !hasCall(call) && <Small>Marca arriba qué cobró el árbitro para saber si acertó.</Small>}
+      {flow.done && !hasCall(call) && <Small>Marca qué cobró el árbitro para saber si acertó.</Small>}
       {flow.done && <CameraSearch />}
       {flow.done && <ShareBox />}
     </View>
   )
 
+  const hasVideo = Boolean(play.link || play.title)
   return (
     <Table>
       <Meta title="Calificar una jugada" says="Contesta unas pocas preguntas sobre la jugada y compara lo que cobró el árbitro con el reglamento." />
@@ -150,10 +155,22 @@ export default function PlayScreen() {
           <Button kind="plain" onPress={() => { play.startBlank(); router.replace('/') }}>Empezar otra</Button>
         )}
       </Zone>
-      <View style={wide ? styles.columns : { gap: 38 }}>
-        {(play.link || play.title) && viewer}
-        {questions}
-      </View>
+      {wide ? (
+        // The answers on one side; on the other, the play and what comes out of them.
+        <View style={styles.columns}>
+          <View style={styles.column}>{questions}</View>
+          <View style={[styles.column, styles.stack]}>
+            {hasVideo && viewer}
+            {outcome}
+          </View>
+        </View>
+      ) : (
+        <View style={styles.stack}>
+          {hasVideo && viewer}
+          {questions}
+          {outcome}
+        </View>
+      )}
       <Small>
         Para esto uso las reglas de {play.guidance === 'premier' ? 'IFAB con las instrucciones de la Premier League' : play.guidance === 'rfef' ? 'IFAB con el manual de la federación española' : 'IFAB, las mismas de FIFA y UEFA'}. <Link href="/reglas" style={styles.link}>Ver las reglas</Link>
       </Small>
@@ -263,8 +280,8 @@ function Closeup() {
 
 const styles = StyleSheet.create({
   columns: { flexDirection: 'row', gap: 56, alignItems: 'flex-start' },
-  side: { flex: 1, minWidth: 0 },
-  main: { flex: 1, minWidth: 0, maxWidth: 640 },
+  column: { flex: 1, minWidth: 0 },
+  stack: { gap: 38 },
   work: { flexDirection: 'row', gap: 12, alignItems: 'center' },
   lane: { height: 10, backgroundColor: COLOR.fieldDeep },
   done: { height: 10, backgroundColor: COLOR.wall },

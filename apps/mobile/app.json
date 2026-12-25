@@ -47,6 +47,7 @@
     "web": { "bundler": "metro", "output": "static", "favicon": "./assets/favicon.png", "lang": "es" },
     "plugins": [
       "expo-router",
+      "./plugins/onnxruntime",
       "expo-video",
       ["expo-image-picker", { "photosPermission": "doce abre solo el video que eliges y lo analiza en tu iPhone, sin subirlo.", "cameraPermission": "doce no graba: solo abre videos que ya están en tu iPhone.", "microphonePermission": false }],
       ["expo-splash-screen", { "backgroundColor": "#16307F", "image": "./assets/splash.png", "imageWidth": 180 }],

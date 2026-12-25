@@ -8,6 +8,13 @@ updates:
     directory: /
     schedule: { interval: monthly }
     groups: { codigo: { patterns: ["*"] } }
+    # Expo fija estas versiones para cada SDK. Se cambian juntas con: npx expo install --fix
+    ignore:
+      - dependency-name: "expo*"
+      - dependency-name: "@expo/*"
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+      - dependency-name: "react-native*"
   - package-ecosystem: pip
     directory: /lab/models
     schedule: { interval: monthly }

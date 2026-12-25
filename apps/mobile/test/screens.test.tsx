@@ -43,6 +43,10 @@ describe('rating a play by hand', () => {
       await pick(open.getAttribute('aria-label')!, clear[open.getAttribute('aria-label')!]!)
     }
     expect(page.getByRole('heading', { name: 'Penal' })).toBeTruthy()
+    // What would change it never leads to the same place.
+    const changes = page.queryAllByText(/^Si es «/).map((line) => line.textContent)
+    expect(changes.length).toBeGreaterThan(0)
+    expect(changes.filter((line) => /: penal$/.test(line!))).toEqual([])
     await pick('Qué cobró', 'Dejó seguir')
     expect(page.getByRole('heading', { name: 'Mal pitada' })).toBeTruthy()
     expect(page.getByRole('img', { name: /Nivel (?:9|10) de 10/ })).toBeTruthy()

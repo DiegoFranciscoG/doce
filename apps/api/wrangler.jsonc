@@ -3,7 +3,9 @@
   "name": "doce",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "observability": { "enabled": true },
+  "send_metrics": false,
+  // Without a line per request: those keep the address of whoever called.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "assets": {
     "directory": "../mobile/dist",
     "binding": "ASSETS",

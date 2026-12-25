@@ -6,8 +6,8 @@ app="$1"
 id=io.github.diegofranciscog.doce
 mkdir -p pantallas
 
-# Los tamaños que pide App Store Connect: 6,9 pulgadas en iPhone y 13 en iPad.
-for kind in "iPhone.*Pro Max" "iPad Pro 13"; do
+# Los tamaños que pide App Store Connect: 1206 x 2622 en iPhone y 2064 x 2752 en iPad.
+for kind in "iPhone 1[678] Pro \(" "iPad Pro 13"; do
   device=$(xcrun simctl list devices available | grep -E "$kind" | tail -1 | grep -oE '[0-9A-F-]{36}')
   name=$([[ $kind == iPad* ]] && echo ipad || echo iphone)
   xcrun simctl boot "$device"

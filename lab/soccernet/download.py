@@ -3,6 +3,7 @@
 The key comes from SOCCERNET_KEY and is given by SoccerNet to whoever signs its agreement (research, not commercial).
 It can be the password they send by mail or, for the copy on Hugging Face, a read token of the approved account.
 """
+
 import contextlib
 import io
 import os
@@ -29,7 +30,12 @@ def main(split: str, target: Path) -> None:
     if not archives:
         sys.exit("Nothing was downloaded. Is the key still valid?")
     for archive in archives:
-        done = subprocess.run(["7z", "x", "-y", f"-p{key}", f"-o{target / 'open'}", str(archive)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        done = subprocess.run(
+            ["7z", "x", "-y", f"-p{key}", f"-o{target / 'open'}", str(archive)],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
         if done.returncode:
             sys.exit("The file arrived but could not be opened with that key.")
     shutil.rmtree(down)

@@ -1,0 +1,46 @@
+### ¿Responde?
+GET http://localhost:8787/v1/health
+
+### Una entrada dentro del área que el árbitro dejó seguir
+POST http://localhost:8787/v1/verdicts
+Content-Type: application/json
+
+{
+  "facts": { "place": "area", "action": "challenge", "contact": "clear", "manner": "careless", "ballFirst": "no" },
+  "call": { "restart": "playOn" },
+  "guidance": "ifab"
+}
+
+### La misma mano, con las instrucciones de España
+POST http://localhost:8787/v1/verdicts
+Content-Type: application/json
+
+{
+  "facts": { "place": "area", "action": "handball", "arm": "unnatural", "deflection": "clear" },
+  "call": { "restart": "playOn" },
+  "guidance": "rfef"
+}
+
+### Competiciones con sus equipos
+GET http://localhost:8787/v1/competitions
+
+### Partidos de una
+GET http://localhost:8787/v1/competitions/es.1
+
+### Otras cámaras de una jugada
+GET http://localhost:8787/v1/angles?home=Real%20Betis%20Balompi%C3%A9&away=Sevilla%20FC&what=penalty&date=2026-10-04
+
+### Compartir
+POST http://localhost:8787/v1/shares
+Content-Type: application/json
+
+{
+  "facts": { "place": "area", "action": "handball", "arm": "unnatural" },
+  "call": { "restart": "playOn" },
+  "guidance": "rfef",
+  "competition": "es.1",
+  "home": "Real Betis Balompié",
+  "away": "Sevilla FC",
+  "date": "2026-10-04",
+  "links": []
+}

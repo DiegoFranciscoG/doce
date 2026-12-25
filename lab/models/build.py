@@ -1,4 +1,5 @@
 """Builds the two models the app carries: downloads the public weights, exports them at the size the app uses and makes them small."""
+
 import hashlib
 import shutil
 import sys

@@ -17,12 +17,7 @@ export const COLOR = {
   red: '#C01C2B',
 } as const
 
-export const FONT = {
-  sign: 'DelaGothicOne_400Regular',
-  text: 'SchibstedGrotesk_400Regular',
-  strong: 'SchibstedGrotesk_600SemiBold',
-  heavy: 'SchibstedGrotesk_800ExtraBold',
-} as const
+export { FONT } from './letters'
 
 /** From steel in shadow to its highlight and back, top to bottom. */
 export const STEEL = ['#8592A5', '#DDE4EC', '#FBFCFE', '#C6CFDB', '#97A3B4', '#68758A'] as const

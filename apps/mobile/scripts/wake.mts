@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { join } from 'node:path'
 import { JSDOM, VirtualConsole } from 'jsdom'
+import { FONT } from '../src/letters.ts'
 
 const root = join(import.meta.dirname, '../dist')
 const base = process.env.WEB_BASE ?? ''
@@ -77,6 +78,12 @@ const bad = (
     PAGES.flatMap((path) => [390, 1280].map((width) => ({ path, width }))).map(async ({ path, width }) => {
       const { dom, page, problems } = await open(path, width)
       if (!page.title) problems.push('it has no title')
+      // The letters of the design: each one declared, and its file where the page says.
+      for (const name of Object.values(FONT)) {
+        const file = [...page.querySelectorAll('style')].map((e) => e.textContent!.split(`font-family:"${name}"`)[1]?.match(/url\("([^"]+)"\)/)?.[1]).find(Boolean)
+        if (!file) problems.push(`it never loads ${name}`)
+        else if (!existsSync(root + file.slice(base.length))) problems.push(`${file} does not exist`)
+      }
       dom.window.close()
       return problems.map((p) => `${path} at ${width}: ${p}`)
     }),

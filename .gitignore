@@ -6,6 +6,12 @@
 .expo/
 .openfootball/
 .wrangler/
+apps/mobile/android/
+apps/mobile/assets/models/
+apps/mobile/ios/
+apps/mobile/public/data/
+apps/mobile/public/models/
+apps/mobile/public/ort/
 coverage/
 dist/
 models/

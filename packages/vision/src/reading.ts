@@ -12,7 +12,7 @@ export interface Reading {
 }
 
 export interface Observation {
-  id: 'contact' | 'noContact' | 'fall' | 'slide' | 'speed' | 'ballFirst' | 'armBall' | 'high' | 'grab' | 'far'
+  id: 'contact' | 'noContact' | 'fall' | 'slide' | 'ballFirst' | 'armBall' | 'high' | 'grab' | 'far'
   time?: number
   /** Number shown next to the sentence, already in the unit the sentence uses. */
   value?: number
@@ -58,7 +58,7 @@ export function interpret(e: Evidence, prior: Belief): Reading {
 
   const touching = t ? 1 - ramp(t.gap, -0.03, 0.12) : 0.5
   if (t && touching > 0.5) seen.push({ id: 'contact', time: t.time, parts: [offPart!, vicPart!] })
-  else if (t) seen.push({ id: 'noContact', time: t.time, value: Math.round(t.gap * 180) })
+  else if (t) seen.push({ id: 'noContact', time: t.time, value: Math.max(5, Math.round((t.gap * 180) / 5) * 5) })
   if (vic.fall > 0.45) seen.push({ id: 'fall', value: Math.round(vic.fall * 90) })
   if (off.slide > 0.55) seen.push({ id: 'slide', value: Math.round(off.slide * 90) })
 
@@ -75,7 +75,6 @@ export function interpret(e: Evidence, prior: Belief): Reading {
   const fell = ramp(vic.fall, 0.15, 0.6)
   const first = Number.isFinite(off.footToBall) && Number.isFinite(vic.footToBall) ? 1 - ramp(off.footToBall - vic.footToBall, -0.12, 0.12) : 0.5
   if (first > 0.7) seen.push({ id: 'ballFirst' })
-  if (off.speed > 2) seen.push({ id: 'speed', value: Math.round(off.speed * 1.8 * 3.6) })
   const heat = Math.min(1, ramp(off.speed, 1.5, 4) * 0.5 + ramp(off.slide, 0.4, 0.9) * 0.3 + highFoot * 0.4)
 
   const from = (name: keyof Belief) => {

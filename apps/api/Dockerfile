@@ -7,7 +7,7 @@ COPY packages packages
 COPY apps/api apps/api
 COPY apps/mobile/package.json apps/mobile/
 RUN npm ci --ignore-scripts --no-audit --no-fund --workspace @doce/api --include-workspace-root=false \
-  && mkdir -p apps/mobile/dist \
+  && mkdir -p apps/mobile/dist apps/api/.wrangler \
   && echo '<!doctype html><title>doce</title><a href="/v1/openapi.json">/v1/openapi.json</a>' > apps/mobile/dist/index.html
 
 FROM node:24.24.0-bookworm-slim
@@ -16,6 +16,7 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends \
   && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \
   && rm -rf /usr/local/lib/node_modules /opt/yarn-* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg \
   && useradd --system --uid 10001 --create-home doce
+# .wrangler ya existe y es de este usuario: el volumen con la base de datos hereda ese dueño.
 COPY --from=build --chown=10001 /src /app
 USER 10001
 WORKDIR /app/apps/api

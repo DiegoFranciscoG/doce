@@ -83,6 +83,9 @@ jobs:
           persist-credentials: false
       - name: Levantar el servidor con su base de datos
         run: docker compose up -d --build --wait
+      - name: Qué dijo el servidor, si no arrancó
+        if: failure()
+        run: docker compose logs api
       - name: Responde y no corre como root
         run: |
           curl -fsS http://localhost:8787/v1/health

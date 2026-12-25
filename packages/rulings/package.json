@@ -1,0 +1,9 @@
+{
+  "name": "@doce/rulings",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@doce/laws": "1.0.0" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p .", "measure": "node src/measure.ts" }
+}

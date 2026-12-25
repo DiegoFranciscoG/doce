@@ -1,0 +1,8 @@
+{
+  "name": "@doce/laws",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./situations": "./src/situations.ts" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p ." }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@doce/vision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./node": "./src/node.ts" },
+  "dependencies": { "@doce/laws": "1.0.0", "onnxruntime-common": "1.31.1" },
+  "devDependencies": { "onnxruntime-node": "1.31.1" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p ." }
+}

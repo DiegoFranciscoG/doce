@@ -1,0 +1,11 @@
+node_modules/
+dist/
+models/
+coverage/
+.env
+.env.*
+!.env.example
+.wrangler/
+.expo/
+*.log
+.DS_Store

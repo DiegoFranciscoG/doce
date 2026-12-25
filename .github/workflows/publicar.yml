@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -39,8 +39,8 @@ jobs:
           npm run build:web -w @doce/mobile
           npm run check:web -w @doce/mobile
           cp apps/mobile/dist/+not-found.html apps/mobile/dist/404.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/mobile/dist
 
@@ -55,4 +55,4 @@ jobs:
       url: ${{ steps.paginas.outputs.page_url }}
     steps:
       - id: paginas
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

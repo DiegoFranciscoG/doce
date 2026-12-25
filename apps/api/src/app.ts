@@ -9,7 +9,7 @@ import { cors } from 'hono/cors'
 import { secureHeaders } from 'hono/secure-headers'
 import type { Env } from './env.ts'
 import { Angles, AnglesQuery, Call, Facts, Guidance, Problem, Share, ShareInput, Verdict } from './schemas.ts'
-import { load, remove, save } from './shares.ts'
+import { load, remove, report, save } from './shares.ts'
 import { judge } from './verdict.ts'
 import { findVideos } from './youtube.ts'
 
@@ -120,7 +120,13 @@ app.openapi(
   async (c) => {
     const who = c.req.header('cf-connecting-ip') ?? 'local'
     if (c.env.LIMITER && !(await c.env.LIMITER.limit({ key: `shares:${who}` })).success) return c.json({ error: 'Demasiados seguidos. Espera un minuto.' }, 429)
-    return c.json(await save(c.env.DB, c.req.valid('json')), 201)
+    const play = c.req.valid('json')
+    if (play.home || play.away) {
+      // Only matches between teams of the list, so that nobody can write something else where the names go.
+      const league = (await fresh<Competition[]>(c.env, 'competitions.json', bundledCompetitions as Competition[])).find((x) => x.id === play.competition)
+      if (!league || !league.teams.includes(play.home ?? '') || !league.teams.includes(play.away ?? '')) return c.json({ error: 'Ese partido no está en la lista de competiciones.' }, 400)
+    }
+    return c.json(await save(c.env.DB, play), 201)
   },
 )
 
@@ -143,6 +149,18 @@ app.openapi(
     responses: { 204: { description: 'Deleted' }, 404: problem('It does not exist or the key is not the one given when it was saved') },
   }),
   async (c) => ((await remove(c.env.DB, c.req.valid('param').id, c.req.valid('header')['x-delete-key'])) ? c.body(null, 204) : c.json({ error: 'No se encontró esa jugada con esa clave.' }, 404)),
+)
+
+app.openapi(
+  createRoute({
+    method: 'post',
+    path: '/v1/shares/{id}/report',
+    summary: 'Report the video of a shared verdict',
+    description: 'The links to videos are taken off at once. The answers stay, because they come from closed lists.',
+    request: { params: ShareId },
+    responses: { 204: { description: 'The videos were taken off' }, 404: problem('It does not exist or it expired') },
+  }),
+  async (c) => ((await report(c.env.DB, c.req.valid('param').id)) ? c.body(null, 204) : c.json({ error: 'Esa jugada ya no está.' }, 404)),
 )
 
 app.doc31('/v1/openapi.json', { openapi: '3.1.0', info: { title: 'doce', version: '1.0.0', description: 'Rates football plays with the Laws of the Game.' } })

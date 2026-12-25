@@ -1,10 +1,10 @@
 import type { GuidanceId } from '@doce/laws'
 import { Link, useLocalSearchParams } from 'expo-router'
 import { useEffect, useMemo, useState } from 'react'
-import { readShare, type Shared } from '../../src/api'
+import { readShare, reportShare, type Shared } from '../../src/api'
 import { believe, guidanceOf, plan } from '../../src/flow'
 import { RULINGS } from '../../src/play'
-import { Out } from '../../src/ui/button'
+import { Button, Out } from '../../src/ui/button'
 import { day } from '../../src/ui/match'
 import { Table, Zone } from '../../src/ui/table'
 import { Ask, Body, Small, Strong, Title } from '../../src/ui/text'
@@ -23,6 +23,7 @@ export default function SharedPlay() {
   useEffect(() => {
     if (id && id !== '_') void readShare(id).then(setPlay, () => setPlay(null))
   }, [id])
+  const [report, setReport] = useState<'idle' | 'done' | 'failed'>('idle')
   const verdict = useMemo(() => (play ? plan(RULINGS.prior, null, play.facts, guidanceOf(play.guidance as GuidanceId)).verdict : null), [play])
   return (
     <Table>
@@ -31,7 +32,7 @@ export default function SharedPlay() {
       {play === null && (
         <Zone>
           <Title>Esa jugada ya no está</Title>
-          <Body>Los enlaces se borran a los 90 días, o antes si quien lo creó lo pidió.</Body>
+          <Body>Los enlaces se borran a los 90 días, o antes si quien lo creó lo borró.</Body>
         </Zone>
       )}
       {play && verdict && (
@@ -39,7 +40,12 @@ export default function SharedPlay() {
           <Zone>
             <Title>{play.home ? `${play.home} contra ${play.away}` : 'Una jugada para juzgar'}</Title>
             {play.date && <Small>{day(play.date)}</Small>}
-            {play.links.map((l) => <Out key={l} href={l}>Ver el video</Out>)}
+            {report !== 'done' && play.links.map((l) => <Out key={l} href={l}>Ver el video</Out>)}
+            {report !== 'done' && play.links.length > 0 && (
+              <Button kind="plain" onPress={() => void reportShare(play.id).then(() => setReport('done'), () => setReport('failed'))}>Reportar este video</Button>
+            )}
+            {report === 'done' && <Strong role="alert">Listo: el video ya no aparece en este enlace.</Strong>}
+            {report === 'failed' && <Strong role="alert">No se pudo reportar. Intenta otra vez.</Strong>}
           </Zone>
           <Zone>
             <Ask>Lo que respondió quien la compartió</Ask>

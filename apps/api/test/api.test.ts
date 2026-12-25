@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest'
 import { getPlatformProxy, type PlatformProxy } from 'wrangler'
 import { app } from '../src/app.ts'
 import type { Env } from '../src/env.ts'
@@ -128,10 +128,12 @@ describe('other cameras', () => {
 })
 
 describe('shares', () => {
+  beforeEach(offline)
   const body = {
     facts: { action: 'handball', place: 'area' },
     call: { restart: 'penalty' },
     guidance: 'rfef',
+    competition: 'es.1',
     home: 'Real Betis Balompié',
     away: 'Sevilla FC',
     date: '2026-10-04',
@@ -152,6 +154,20 @@ describe('shares', () => {
     const right = await app.request(`/v1/shares/${id}`, { method: 'DELETE', headers: { 'x-delete-key': deleteKey } }, env)
     expect(right.status).toBe(204)
     expect((await app.request(`/v1/shares/${id}`, {}, env)).status).toBe(404)
+  })
+
+  test('takes the video off as soon as somebody reports it', async () => {
+    const { id } = (await (await post('/v1/shares', body)).json()) as { id: string }
+    expect((await post(`/v1/shares/${id}/report`, {})).status).toBe(204)
+    const left = (await (await app.request(`/v1/shares/${id}`, {}, env)).json()) as { links: string[]; facts: unknown }
+    expect(left.links).toEqual([])
+    expect(left.facts).toEqual(body.facts)
+    expect((await post('/v1/shares/zzzzzzzz/report', {})).status).toBe(404)
+  })
+
+  test('only takes matches between teams of the list', async () => {
+    expect((await post('/v1/shares', { ...body, home: 'Cualquier cosa' })).status).toBe(400)
+    expect((await post('/v1/shares', { ...body, competition: null })).status).toBe(400)
   })
 
   test('does not take text of its own', async () => {

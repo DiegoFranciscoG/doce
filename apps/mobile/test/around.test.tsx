@@ -9,6 +9,7 @@ import PlayScreen from '../app/jugada'
 import Lost from '../app/+not-found'
 import Privacy from '../app/privacidad'
 import Laws from '../app/reglas'
+import Terms from '../app/condiciones'
 import { PlayProvider, usePlay } from '../src/play'
 
 const league = JSON.parse(readFileSync(join(import.meta.dirname, '../../../packages/competitions/data/fixtures/es.1.json'), 'utf8'))
@@ -90,6 +91,8 @@ test('a link carries the answers and the match, and nothing about the person', a
   await press('Copiar enlace')
   expect(await page.findByRole('button', { name: 'Enlace copiado' })).toBeTruthy()
   expect(vi.mocked(Clipboard.setStringAsync).mock.lastCall![0]).toMatch(/\/j\/abcd2345$/)
+  await press('Borrar enlace')
+  expect((await page.findByRole('alert')).textContent).toMatch(/ya no existe/)
   const { body } = asked.find((a) => a.url.endsWith('/v1/shares'))!
   expect(Object.keys(body as object).sort()).toEqual(['away', 'call', 'competition', 'date', 'facts', 'guidance', 'home', 'links', 'minute'])
 })
@@ -113,7 +116,7 @@ test('a play shown from a network is rated without downloading it', async () => 
 
 test('the written pages open and link to their sources', async () => {
   serve({})
-  for (const [Page, text] of [[How, /312 de/], [Privacy, /Tu video no sale/], [Lost, /no existe/], [Laws, /Un solo reglamento/]] as const) {
+  for (const [Page, text] of [[How, /312 de/], [Privacy, /Tu video no sale/], [Lost, /no existe/], [Terms, /El video que compartes/], [Laws, /Un solo reglamento/]] as const) {
     const { unmount } = show(<Page />)
     expect(page.getAllByText(text).length).toBeGreaterThan(0)
     for (const link of within(page.getByRole('main')).queryAllByRole('link')) expect(link.getAttribute('href')).toMatch(/^(?:https:\/\/|\/)/)

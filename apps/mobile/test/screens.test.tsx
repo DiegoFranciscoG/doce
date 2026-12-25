@@ -79,6 +79,19 @@ describe('shared play', () => {
     expect(await page.findByRole('heading', { name: 'Real Betis Balompié contra Sevilla FC' })).toBeTruthy()
     expect(page.getByRole('heading', { name: 'Penal' })).toBeTruthy()
   })
+  test('lets whoever opens it report the video', async () => {
+    route.params = { id: 'abcd2345' }
+    const asked: string[] = []
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      asked.push(`${init?.method ?? 'GET'} ${url}`)
+      return init?.method === 'POST' ? new Response(null, { status: 204 }) : Response.json({ id: 'abcd2345', facts: { place: 'area' }, call: {}, guidance: 'ifab', competition: null, home: null, away: null, date: null, minute: null, links: ['https://www.youtube.com/watch?v=abc'], createdAt: '', expiresAt: '' })
+    })
+    show(<SharedPlay />)
+    await userEvent.click(await page.findByRole('button', { name: 'Reportar este video' }))
+    expect((await page.findByRole('alert')).textContent).toMatch(/ya no aparece/)
+    expect(page.queryByRole('link', { name: 'Ver el video' })).toBeNull()
+    expect(asked.at(-1)).toBe('POST /v1/shares/abcd2345/report')
+  })
   test('says it plainly when it expired', async () => {
     route.params = { id: 'abcd2345' }
     offline()

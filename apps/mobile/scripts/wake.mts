@@ -70,7 +70,7 @@ async function open(path: string, width: number) {
 }
 
 const ruling = JSON.parse(readFileSync(join(root, '../../../packages/rulings/data/rulings.json'), 'utf8')).rulings[0].id as string
-const PAGES = ['/', '/jugada', '/fallos', `/fallos/${ruling}`, '/reglas', '/como-funciona', '/privacidad', '/j/abc', '/nada']
+const PAGES = ['/', '/jugada', '/fallos', `/fallos/${ruling}`, '/reglas', '/como-funciona', '/privacidad', '/condiciones', '/j/abc', '/nada']
 
 const bad = (
   await Promise.all(

@@ -1027,6 +1027,38 @@
           }
         }
       }
+    },
+    "/v1/shares/{id}/report": {
+      "post": {
+        "summary": "Report the video of a shared verdict",
+        "description": "The links to videos are taken off at once. The answers stay, because they come from closed lists.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z2-9]{8}$"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The videos were taken off"
+          },
+          "404": {
+            "description": "It does not exist or it expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "webhooks": {}

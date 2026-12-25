@@ -30,8 +30,12 @@ export default function Privacy() {
       <Zone style={wide}>
         <Ask>Borrar un enlace antes</Ask>
         <Body>
-          Escribe con la dirección del enlace en <Out href="https://github.com/DiegoFranciscoG/doce/issues">la página del proyecto</Out> y se borra.
+          Al crearlo aparece el botón para borrarlo. Si ya cerraste esa pantalla, escribe la dirección del enlace en <Out href="https://github.com/DiegoFranciscoG/doce/issues">la página del proyecto</Out> y se borra.
         </Body>
+      </Zone>
+      <Zone style={wide}>
+        <Ask>Reportar un video</Ask>
+        <Body>Quien abre una jugada compartida puede reportar su video, y desaparece del enlace en ese momento. Para cualquier otra cosa, escribe en <Out href="https://github.com/DiegoFranciscoG/doce/issues">la página del proyecto</Out>.</Body>
       </Zone>
       <Zone style={wide}>
         <Ask>Menores</Ask>

@@ -70,6 +70,14 @@ export async function remove(db: D1Database, id: string, key: string): Promise<b
   return r !== null
 }
 
+/**
+ * Somebody says the video of a shared play should not be there. It is taken off at once, without asking who is right:
+ * it is the only part that another person chose freely. The answers come from closed lists and stay.
+ */
+export async function report(db: D1Database, id: string): Promise<boolean> {
+  return (await db.prepare("UPDATE shares SET links = '[]' WHERE id = ?1 RETURNING id").bind(id).first()) !== null
+}
+
 /** Deletes what has expired. Runs once a day. */
 export async function clean(db: D1Database, now = Date.now()): Promise<void> {
   await db.batch([

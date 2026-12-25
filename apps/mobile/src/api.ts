@@ -61,6 +61,14 @@ export const readShare = (id: string) => get<Shared>(`${ROOT}/v1/shares/${encode
 export const saveShare = (body: unknown) =>
   get<{ id: string; deleteKey: string; expiresAt: string }>(`${ROOT}/v1/shares`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
 
+export const deleteShare = (id: string, key: string) => done(`${ROOT}/v1/shares/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'x-delete-key': key } })
+export const reportShare = (id: string) => done(`${ROOT}/v1/shares/${encodeURIComponent(id)}/report`, { method: 'POST' })
+
+async function done(url: string, init: RequestInit): Promise<void> {
+  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(12_000) })
+  if (!res.ok) throw new Error(`${res.status}`)
+}
+
 /** The freshest list there is: the one the daily job published, or the one that came with the app. */
 export async function competitions(bundled: Competition[]): Promise<Competition[]> {
   return get<Competition[]>(`${DATA}/competitions.json`).catch(() => bundled)

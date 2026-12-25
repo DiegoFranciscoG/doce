@@ -46,6 +46,7 @@ export function Table({ children, top }: { children: ReactNode; top?: ReactNode 
           <View style={styles.footLinks}>
             <Link href="/como-funciona" style={styles.footLink}>Cómo funciona y cuánto acierta</Link>
             <Link href="/privacidad" style={styles.footLink}>Privacidad</Link>
+            <Link href="/condiciones" style={styles.footLink}>Condiciones</Link>
           </View>
         </View>
       </ScrollView>

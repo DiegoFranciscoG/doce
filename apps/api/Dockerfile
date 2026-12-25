@@ -1,6 +1,6 @@
 # Se construye desde la raíz del repositorio: docker build -f apps/api/Dockerfile .
 # Corre el servidor con workerd, el mismo motor de Cloudflare, y una base D1 local.
-FROM node:24.24.0-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 WORKDIR /src
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages packages
@@ -10,7 +10,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund --workspace @doce/api --include
   && mkdir -p apps/mobile/dist apps/api/.wrangler \
   && echo '<!doctype html><title>doce</title><a href="/v1/openapi.json">/v1/openapi.json</a>' > apps/mobile/dist/index.html
 
-FROM node:24.24.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 # Parches del sistema. npm y yarn vienen en la imagen base y aquí no se usan.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
   && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \

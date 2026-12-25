@@ -1,6 +1,5 @@
 import type { GuidanceId } from '@doce/laws'
 import { Link, useLocalSearchParams } from 'expo-router'
-import Head from 'expo-router/head'
 import { useEffect, useMemo, useState } from 'react'
 import { readShare, type Shared } from '../../src/api'
 import { believe, guidanceOf, plan } from '../../src/flow'
@@ -12,6 +11,7 @@ import { Ask, Body, Small, Strong, Title } from '../../src/ui/text'
 import { VerdictView } from '../../src/ui/verdict'
 import { answerText, callText, QUESTIONS } from '../../src/words'
 import type { FactName } from '@doce/laws'
+import { Meta } from '../../src/ui/meta'
 
 export function generateStaticParams() {
   return [{ id: '_' }]
@@ -26,7 +26,7 @@ export default function SharedPlay() {
   const verdict = useMemo(() => (play ? plan(RULINGS.prior, null, play.facts, guidanceOf(play.guidance as GuidanceId)).verdict : null), [play])
   return (
     <Table>
-      <Head><title>Una jugada compartida</title></Head>
+      <Meta title="Una jugada compartida" says="Mira qué contestó alguien sobre esta jugada y qué manda el reglamento." />
       {play === undefined && <Body>Abriendo la jugada.</Body>}
       {play === null && (
         <Zone>

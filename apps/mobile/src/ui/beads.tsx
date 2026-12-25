@@ -1,7 +1,8 @@
 import type { Band } from '@doce/laws'
 import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Image, StyleSheet, View, type ImageSourcePropType } from 'react-native'
-import { Bar, ROD } from './rod'
+import { isWeb } from '../theme'
+import { Bar, ROD, useStillness } from './rod'
 
 const BEAD: Record<Band | 'bone', ImageSourcePropType> = {
   bone: require('../../assets/table/bead-bone.png'),
@@ -30,9 +31,11 @@ function Bead({ index, counted, band, size, width }: { index: number; counted: b
   const rest = width - (COUNT - index) * size
   const to = counted ? index * size : rest
   const x = useRef(new Animated.Value(rest)).current
+  const still = useStillness()
   useEffect(() => {
-    Animated.timing(x, { toValue: to, duration: 420, delay: counted ? index * 55 : 0, easing: Easing.out(Easing.quad), useNativeDriver: true }).start()
-  }, [to, counted, index, x])
+    if (still) return x.setValue(to)
+    Animated.timing(x, { toValue: to, duration: 420, delay: counted ? index * 55 : 0, easing: Easing.out(Easing.quad), useNativeDriver: !isWeb }).start()
+  }, [to, counted, index, x, still])
   return (
     <Animated.View style={[styles.bead, { transform: [{ translateX: x }] }]}>
       <Image source={BEAD[counted ? band : 'bone']} style={{ width: size * 1.32, height: size * 1.45, marginLeft: -size * 0.16 }} />

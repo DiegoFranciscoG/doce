@@ -7,6 +7,7 @@ import { RULINGS } from '../play'
 import { COLOR, FONT } from '../theme'
 import { answerText, decision, reviewText, reviewTitle, rulingTitle, share, votes } from '../words'
 import { Beads } from './beads'
+import { club } from './ruling'
 import { Out } from './button'
 import { useWall, Zone } from './table'
 import { Ask, Body, Small, Strong, Title } from './text'
@@ -97,7 +98,7 @@ export function VerdictView({ verdict, call, belief, hide }: { verdict: Verdict;
           {near.map(({ ruling: r }) => (
             <View key={r.id} style={{ gap: 2 }}>
               <Link href={{ pathname: '/fallos/[id]', params: { id: r.id } }} style={styles.near}>
-                {`${rulingTitle(r)}: ${r.home}-${r.away}, minuto ${r.minute.split(':')[0]}`}
+                {`${rulingTitle(r)}: ${club(r.home)} contra ${club(r.away)}`}
               </Link>
               <Small>{`${r.why}. ${votes(r)}.`}</Small>
             </View>

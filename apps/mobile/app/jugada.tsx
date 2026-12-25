@@ -1,9 +1,8 @@
 import type { FactName } from '@doce/laws'
 import * as ImagePicker from 'expo-image-picker'
 import { Link, useRouter } from 'expo-router'
-import Head from 'expo-router/head'
 import { useEffect, useMemo, useState } from 'react'
-import { ActivityIndicator, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native'
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native'
 import { CameraSearch } from '../src/ui/cameras'
 import { believe, hasCall, plan, UNSEEN } from '../src/flow'
 import { guidanceOf } from '../src/flow'
@@ -21,6 +20,8 @@ import { Ask, Body, Small, Strong, Title } from '../src/ui/text'
 import { VerdictView } from '../src/ui/verdict'
 import { CARDS, observation, QUESTIONS, RESTARTS, seconds } from '../src/words'
 import type { Picture } from '../src/engine/types'
+import { useWidth } from '../src/width'
+import { Meta } from '../src/ui/meta'
 
 const WORK = {
   loading: 'Preparando los modelos. Solo tarda la primera vez.',
@@ -32,7 +33,7 @@ export default function PlayScreen() {
   const play = usePlay()
   const router = useRouter()
   const wall = useWall()
-  const wide = useWindowDimensions().width >= WIDE
+  const wide = useWidth() >= WIDE
   const { stage, study, facts, call } = play
   const flow = useMemo(() => plan(RULINGS.prior, play.seen, facts, guidanceOf(play.guidance)), [play.seen, facts, play.guidance])
   const belief = believe(RULINGS.prior, play.seen, facts)
@@ -52,7 +53,7 @@ export default function PlayScreen() {
     <View style={[{ gap: 26 }, wide && styles.side]}>
       {play.link && (
         <Zone>
-          <Embed src={play.link.embed} title="Video de la jugada" tall={play.link.network === 'tiktok' || play.link.network === 'instagram'} />
+          <Embed src={play.link.embed} link={play.link.url} title="Video de la jugada" tall={play.link.network === 'tiktok' || play.link.network === 'instagram'} />
           <Small>
             {`Las redes no dejan que otra aplicación lea los cuadros de sus videos, así que este lo miras tú y respondes. Si tienes el archivo, súbelo y marco los cuerpos. `}
             <Out href={play.link.url}>Abrirlo en su página</Out>
@@ -142,12 +143,12 @@ export default function PlayScreen() {
 
   return (
     <Table>
-      <Head><title>Calificar una jugada</title></Head>
+      <Meta title="Calificar una jugada" says="Contesta unas pocas preguntas sobre la jugada y compara lo que cobró el árbitro con el reglamento." />
       <Zone>
         <Title>{play.title ?? (play.link ? 'La jugada del enlace' : 'Cuéntame la jugada')}</Title>
-        <View style={styles.actions}>
+        {(play.title || play.link || Object.keys(facts).length > 0) && (
           <Button kind="plain" onPress={() => { play.startBlank(); router.replace('/') }}>Empezar otra</Button>
-        </View>
+        )}
       </Zone>
       <View style={wide ? styles.columns : { gap: 38 }}>
         {(play.link || play.title) && viewer}

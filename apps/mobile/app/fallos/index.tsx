@@ -1,13 +1,13 @@
-import Head from 'expo-router/head'
 import { useMemo, useState } from 'react'
-import { FlatList, StyleSheet, Text, View, Pressable } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { RULINGS } from '../../src/play'
 import { COLOR, FONT } from '../../src/theme'
 import { Rod } from '../../src/ui/rod'
 import { club, RulingRow } from '../../src/ui/ruling'
-import { Table, useWall, Zone } from '../../src/ui/table'
+import { Pairs, Table, useWall, Zone } from '../../src/ui/table'
 import { Body, Small, Title } from '../../src/ui/text'
 import { Out } from '../../src/ui/button'
+import { Meta } from '../../src/ui/meta'
 
 type Which = 'wrong' | 'split' | 'all'
 
@@ -23,7 +23,7 @@ export default function Rulings() {
   )
   return (
     <Table>
-      <Head><title>Fallos oficiales de la Premier League, jugada por jugada</title></Head>
+      <Meta title="Fallos oficiales de la Premier League, jugada por jugada" says="Cada penal, roja y gol que revisó el panel de la Premier League, con sus votos y el motivo." />
       <Zone style={{ maxWidth: 700 }}>
         <Title>Lo que dijo el panel</Title>
         <Body>
@@ -50,16 +50,11 @@ export default function Rulings() {
           </Pressable>
         ))}
       </View>
-      <FlatList
-        scrollEnabled={false}
-        data={list}
-        keyExtractor={(r) => r.id}
-        ListHeaderComponent={<Small style={{ marginBottom: 14 }}>{list.length === 1 ? '1 jugada' : `${list.length} jugadas`}</Small>}
-        ListEmptyComponent={<Body>Ninguna de ese equipo. Prueba con «Todas».</Body>}
-        ItemSeparatorComponent={() => <View style={{ height: 22 }} />}
-        renderItem={({ item }) => <RulingRow ruling={item} />}
-        initialNumToRender={40}
-      />
+      <Zone>
+        <Small>{list.length === 1 ? '1 jugada' : `${list.length} jugadas`}</Small>
+        {list.length === 0 && <Body>Ninguna de ese equipo. Prueba con «Todas».</Body>}
+        <Pairs>{list.map((r) => <RulingRow key={r.id} ruling={r} />)}</Pairs>
+      </Zone>
       <Small>
         Fuente: <Out href="https://www.premierleague.com/en/news/4725955">panel de jugadas clave de la Premier League</Out>
       </Small>

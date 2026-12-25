@@ -1,14 +1,14 @@
-import Head from 'expo-router/head'
 import { Out } from '../src/ui/button'
 import { Table, Zone } from '../src/ui/table'
 import { Ask, Body, Small, Title } from '../src/ui/text'
+import { Meta } from '../src/ui/meta'
 
 const wide = { maxWidth: 700 }
 
 export default function Privacy() {
   return (
     <Table>
-      <Head><title>Privacidad de doce</title></Head>
+      <Meta title="Privacidad de doce" says="El video se analiza en tu aparato y no se sube a ningún servidor." />
       <Zone style={wide}>
         <Title>Tu video no sale de tu aparato</Title>
         <Body>La app lo abre, lo mira y lo cierra ahí mismo. No se sube a ningún servidor, no se guarda copia y nadie más lo ve. No hay cuentas, anuncios ni programas que sigan lo que haces.</Body>

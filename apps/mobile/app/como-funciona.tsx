@@ -1,14 +1,14 @@
-import Head from 'expo-router/head'
 import { Out } from '../src/ui/button'
 import { Table, Zone } from '../src/ui/table'
 import { Ask, Body, Small, Strong, Title } from '../src/ui/text'
+import { Meta } from '../src/ui/meta'
 
 const wide = { maxWidth: 700 }
 
 export default function HowItWorks() {
   return (
     <Table>
-      <Head><title>Cómo funciona doce y cuánto acierta</title></Head>
+      <Meta title="Cómo funciona doce y cuánto acierta" says="Con cuántas jugadas reales se probó, en cuántas acierta y en qué falla." />
       <Zone style={wide}>
         <Title>Qué hace y qué no</Title>
         <Body>
@@ -32,7 +32,7 @@ export default function HowItWorks() {
       <Zone style={wide}>
         <Ask>El video solo: 1 de 5</Ask>
         <Body>
-          Lo probé con cinco jugadas reales, filmadas desde 14 cámaras y calificadas por un árbitro. El momento del cruce aparece entre las tres opciones en 13 de los 14 videos. Pero al decidir falta o no falta sin preguntar nada, acertó una de cinco. En las tomas lejanas no se distinguen los cuerpos.
+          Lo probé con cinco jugadas reales, filmadas desde 14 cámaras y calificadas por un árbitro. El momento del cruce aparece entre las tres opciones en 12 de los 14 videos. Pero al decidir falta o no falta sin preguntar nada, acertó una de cinco. En las tomas lejanas no se distinguen los cuerpos.
         </Body>
         <Small>
           Cinco jugadas son muy pocas para dar un porcentaje. Son las de muestra de <Out href="https://github.com/SoccerNet/sn-mvfoul">SoccerNet-MVFoul</Out>.

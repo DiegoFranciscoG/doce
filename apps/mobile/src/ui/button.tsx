@@ -1,5 +1,5 @@
 import { Linking, Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native'
-import { COLOR, FONT } from '../theme'
+import { COLOR, FONT, isWeb } from '../theme'
 
 type Props = Omit<PressableProps, 'children' | 'style'> & { children: string; kind?: 'main' | 'plain'; on?: 'field' | 'wall' }
 
@@ -27,7 +27,7 @@ export function Button({ children, kind = 'main', on = 'field', disabled, ...res
 /** A link inside a text. It opens outside the app. */
 export function Out({ href, children }: { href: string; children: string }) {
   return (
-    <Text role="link" onPress={() => Linking.openURL(href)} style={styles.out}>
+    <Text role="link" {...(isWeb ? ({ href, hrefAttrs: { target: 'blank', rel: 'noopener' } } as object) : { onPress: () => Linking.openURL(href) })} style={styles.out}>
       {children}
     </Text>
   )

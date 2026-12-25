@@ -22,7 +22,10 @@ def scene():
     rods=[(15,IV,[-18,-1.2,17],180),(31,WINE,[-20,3.2,20],0),(52,IV,[-24,-12,0,12,24],180),(72,WINE,[-22,-7.5,7.5,22],0),(92,IV,[-14,14],180)]
     k=0
     for y,c,xs,turn in rods:
-        s.update(rod(-W/2-12,W/2+12,y=y,tag=f'rod{y}'))
+        s.update(rod(-W/2-26,W/2+12,y=y,tag=f'rod{y}'))
+        s[f'grip{y}']={'type':'cylinder','p0':[-W/2-26,y,7.45],'p1':[-W/2-14,y,7.45],'radius':1.5,'bsdf':{'type':'twosided','bsdf':RUBBER}}
+        s[f'cap{y}']={'type':'sphere','center':[-W/2-26,y,7.45],'radius':1.5,'bsdf':RUBBER}
+        s[f'boss{y}']={'type':'cylinder','p0':[-W/2-4.6,y,7.45],'p1':[-W/2-4,y,7.45],'radius':1.3,'bsdf':{'type':'twosided','bsdf':STEEL}}
         tilt={15:34,31:-30}.get(y,(-1)**k*7)
         for x in xs:
             k+=1
@@ -38,5 +41,5 @@ def scene():
     return s
 if __name__=='__main__':
     kind=sys.argv[1]; spp=int(sys.argv[2]); k=float(sys.argv[3])
-    cam,size,fov=dict(wide=(([15,-30,21],[0,27,4.6]),(1600,900),42),tall=(([13,-22,24],[1,24,4]),(900,1000),44),icon=(([17,-4,10],[1.2,22,5.0]),(1024,1024),36))[kind]
+    cam,size,fov=dict(side=(([-62,-34,62],[-14,37,0]),(1600,800),52),wide=(([15,-30,21],[0,27,4.6]),(1600,900),42),tall=(([13,-22,24],[1,24,4]),(900,1000),44),icon=(([17,-4,10],[1.2,22,5.0]),(1024,1024),36))[kind]
     save(render(scene(),cam,(int(size[0]*k),int(size[1]*k)),spp,fov=fov),f'hero-{kind}.png')

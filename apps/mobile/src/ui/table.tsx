@@ -1,11 +1,12 @@
 import { Link, usePathname } from 'expo-router'
-import type { ReactNode } from 'react'
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native'
+import { Children, type ReactNode } from 'react'
+import { ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { COLOR, FONT, WIDE } from '../theme'
+import { useWidth } from '../width'
 
 /** Width of the lacquered walls at both sides. The rods go through them. */
-export const useWall = () => (useWindowDimensions().width >= WIDE ? 28 : 10)
+export const useWall = () => (useWidth() >= WIDE ? 28 : 10)
 
 const PLACES = [
   { href: '/', name: 'Calificar' },
@@ -57,7 +58,20 @@ export function Zone({ children, style }: { children: ReactNode; style?: ViewSty
   return <View style={[styles.zone, style]}>{children}</View>
 }
 
+/** Things to read one after the other: two by two where they fit. */
+export function Pairs({ children }: { children: ReactNode }) {
+  const wide = useWidth() >= WIDE
+  return (
+    <View style={wide ? styles.pairs : styles.list}>
+      {Children.map(children, (child) => <View style={wide && styles.half}>{child}</View>)}
+    </View>
+  )
+}
+
 const styles = StyleSheet.create({
+  pairs: { flexDirection: 'row', flexWrap: 'wrap', columnGap: '6%' as unknown as number, rowGap: 26 },
+  half: { width: '47%' },
+  list: { gap: 22 },
   page: { flex: 1, backgroundColor: COLOR.wall },
   bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 6, paddingBottom: 10, backgroundColor: COLOR.wall },
   name: { fontFamily: FONT.sign, fontSize: 27, lineHeight: 36, color: COLOR.line },

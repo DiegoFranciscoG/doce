@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, StyleSheet, Text, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native'
-import { COLOR, FONT, STEEL } from '../theme'
+import { COLOR, FONT, isWeb, STEEL } from '../theme'
 import { PLAYERS, type KitName } from './kits'
 
 export const ROD = 11
@@ -19,7 +19,8 @@ export function Bar({ overhang = 0 }: { overhang?: number }) {
   )
 }
 
-function useStillness(): boolean {
+/** True when the person asked their device for less movement. */
+export function useStillness(): boolean {
   const [still, setStill] = useState(false)
   useEffect(() => {
     AccessibilityInfo.isReduceMotionEnabled().then(setStill, () => {})
@@ -55,16 +56,16 @@ export function Rod<T extends string>({ name, stops, value, onChange, kit = 'blu
 
   useEffect(() => {
     if (!width) return
-    const to = chosen < 0 ? -PLAYER.width * 1.5 - overhang : slot * (chosen + 0.5) - PLAYER.width / 2
+    const to = chosen < 0 ? -PLAYER.width - overhang : slot * (chosen + 0.5) - PLAYER.width / 2
     if (still) {
       x.setValue(to)
       return
     }
     Animated.parallel([
-      Animated.timing(x, { toValue: to, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(x, { toValue: to, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: !isWeb }),
       Animated.sequence([
-        Animated.timing(tilt, { toValue: 1, duration: 140, useNativeDriver: true }),
-        Animated.spring(tilt, { toValue: 0, friction: 4, tension: 60, useNativeDriver: true }),
+        Animated.timing(tilt, { toValue: 1, duration: 140, useNativeDriver: !isWeb }),
+        Animated.spring(tilt, { toValue: 0, friction: 4, tension: 60, useNativeDriver: !isWeb }),
       ]),
     ]).start()
   }, [chosen, width, slot, still, overhang, x, tilt])
@@ -76,10 +77,15 @@ export function Rod<T extends string>({ name, stops, value, onChange, kit = 'blu
         {stops.map((s, i) => (
           <View key={s.value} aria-hidden style={[styles.mark, { left: `${((i + 0.5) / stops.length) * 100}%` }]} />
         ))}
+        {chosen < 0 &&
+          stops.map((s, i) => (
+            // Shadows of where the player could stand, so that an empty rod asks to be moved.
+            <Image key={s.value} aria-hidden source={PLAYERS.white as ImageSourcePropType} tintColor={COLOR.ink} style={[PLAYER, styles.ghost, { left: `${((i + 0.5) / stops.length) * 100}%` }]} />
+          ))}
         {width > 0 && (
           <Animated.View
             aria-hidden
-            style={[styles.player, { transform: [{ translateX: x }, { rotate: tilt.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '7deg'] }) }] }]}
+            style={[styles.player, { opacity: chosen < 0 ? 0 : 1, transform: [{ translateX: x }, { rotate: tilt.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '7deg'] }) }] }]}
           >
             <Image source={PLAYERS[kit] as ImageSourcePropType} style={PLAYER} />
           </Animated.View>
@@ -125,6 +131,7 @@ const styles = StyleSheet.create({
   track: { height: PLAYER.height },
   mark: { position: 'absolute', top: PLAYER.height * CHEST - ROD, height: ROD * 2, width: 5, marginLeft: -2.5, backgroundColor: COLOR.rubber, borderRadius: 2 },
   player: { position: 'absolute', left: 0, top: 0, ...PLAYER },
+  ghost: { position: 'absolute', top: 0, marginLeft: -PLAYER.width / 2, opacity: 0.1 },
   // The whole column answers to the finger, the rod included.
   stops: { flexDirection: 'row', marginTop: -PLAYER.height },
   stop: { flex: 1, minHeight: PLAYER.height + 46, paddingTop: PLAYER.height + 2, paddingHorizontal: 4, alignItems: 'center', borderRadius: 4 },

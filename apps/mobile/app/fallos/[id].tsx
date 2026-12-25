@@ -1,7 +1,6 @@
 import { evaluate, GUIDANCE, type Call } from '@doce/laws'
 import type { CallKind } from '@doce/rulings'
 import { Link, useLocalSearchParams } from 'expo-router'
-import Head from 'expo-router/head'
 import { StyleSheet, View } from 'react-native'
 import { believe } from '../../src/flow'
 import { factsOf, RULINGS } from '../../src/play'
@@ -11,6 +10,7 @@ import { Table, Zone } from '../../src/ui/table'
 import { Ask, Body, Small, Strong, Title } from '../../src/ui/text'
 import { VerdictView } from '../../src/ui/verdict'
 import { answerText, QUESTIONS, rulingTitle, votes } from '../../src/words'
+import { Meta } from '../../src/ui/meta'
 
 const CALL: Record<CallKind, Call> = {
   penaltyGiven: { restart: 'penalty' },
@@ -41,7 +41,7 @@ export default function Ruling() {
   const shown = (['place', 'action', 'contact', 'impact', 'ballFirst', 'manner', 'origin', 'arm', 'deflection', 'avoidable', 'chance'] as const).filter((f) => facts[f] !== undefined)
   return (
     <Table>
-      <Head><title>{`${rulingTitle(r)}: ${club(r.home)} contra ${club(r.away)}`}</title></Head>
+      <Meta title={`${rulingTitle(r)}: ${club(r.home)} contra ${club(r.away)}`} says={r.why} />
       <Zone style={{ maxWidth: 700 }}>
         <Title>{rulingTitle(r)}</Title>
         <Strong>{`${club(r.home)} contra ${club(r.away)}, jornada ${r.round}, minuto ${r.minute.split(':')[0]}`}</Strong>

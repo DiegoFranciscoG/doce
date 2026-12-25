@@ -60,7 +60,7 @@ export function CameraSearch() {
         <>
           {found?.videos.map((v) => (
             <View key={v.id} style={styles.video}>
-              {watching === v.id && <Embed src={v.embed} title={v.title} />}
+              {watching === v.id && <Embed src={v.embed} link={v.url} title={v.title} />}
               <Strong>{v.title}</Strong>
               <Small>{`${v.channel}. Coinciden el título y la fecha. Nadie ha comprobado que sea la misma jugada: míralo tú.`}</Small>
               {watching !== v.id && <Button kind="plain" onPress={() => setWatching(v.id)}>Ver aquí</Button>}

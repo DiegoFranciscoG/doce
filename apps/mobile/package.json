@@ -7,7 +7,8 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "build:web": "node scripts/assets.ts && expo export --platform web",
+    "build:web": "node scripts/assets.mts && expo export --platform web",
+    "check:web": "node scripts/wake.mts",
     "test": "vitest run",
     "typecheck": "tsc -p ."
   },
@@ -43,6 +44,11 @@
     "react-native-webview": "14.0.1"
   },
   "devDependencies": {
-    "@types/react": "~19.3.0"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/jsdom": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "jsdom": "^31.3.0"
   }
 }

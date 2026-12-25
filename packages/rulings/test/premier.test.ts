@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import type { CompetitionFile } from '@doce/competitions'
-import { callWasRight, check, officialPrior, parsePremier, PREMIER_CLUBS } from '../src/index.ts'
+import { callWasRight, check, interviewAll, officialPrior, parsePremier, PREMIER_CLUBS } from '../src/index.ts'
 
 const rulings = parsePremier(readFileSync(new URL('../data/premier-2026-27.psv', import.meta.url), 'utf8'))
 
@@ -37,4 +37,10 @@ test('the starting odds come from the same plays', () => {
 test('a line that cannot be trusted stops the reading', () => {
   expect(() => parsePremier('15|FUL|BRE|2:20')).toThrow(/expected 15/)
   expect(() => parsePremier('15|FUL|BRE|2:20|PN|entrada|A|B|4|0|N|5|0|leve|x')).toThrow(/five members/)
+})
+
+test('with the place, the kind of play and at most four more answers it reaches the same 232', () => {
+  const { agree, total, questions } = interviewAll(rulings, 4)
+  expect([agree, total]).toEqual([232, 234])
+  expect(questions).toBeLessThan(3)
 })

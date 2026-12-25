@@ -2,7 +2,7 @@ import { evaluate, GUIDANCE, type Option } from '@doce/laws'
 import { toBelief } from './belief.ts'
 import { callWasRight, type CallKind, type OfficialRuling } from './types.ts'
 
-const NEEDS: Record<CallKind, (o: Option) => boolean> = {
+export const NEEDS: Record<CallKind, (o: Option) => boolean> = {
   penaltyGiven: (o) => o.restart === 'penalty',
   penaltyNotGiven: (o) => o.restart !== 'penalty',
   redGiven: (o) => o.card === 'red',

@@ -9,13 +9,19 @@ export interface Models {
   Tensor: TensorConstructor
 }
 
-const DETECTOR_SIZE = 384
-const POSE_SIZE = 576
 const MEAN = [0.485, 0.456, 0.406] as const
 const STD = [0.229, 0.224, 0.225] as const
 /** COCO class numbers. */
 const PERSON = 1
 const BALL = 37
+
+/** Side of the square picture a model expects. The pose model can be exported in several sizes. */
+function sideOf(session: InferenceSession): number {
+  const input = session.inputMetadata[0]
+  const side = input?.isTensor ? input.shape.at(-1) : undefined
+  if (typeof side !== 'number') throw new TypeError('The model does not say the size of its input')
+  return side
+}
 
 const sigmoid = (v: number) => 1 / (1 + Math.exp(-v))
 
@@ -75,7 +81,8 @@ async function run(session: InferenceSession, T: TensorConstructor, input: Float
 /** People and balls in one frame. */
 export async function detect(models: Models, frame: Frame, minPerson = 0.4, minBall = 0.35): Promise<Scene> {
   const region = whole(frame)
-  const out = await run(models.detector, models.Tensor, toInput(frame, region, DETECTOR_SIZE), DETECTOR_SIZE)
+  const side = sideOf(models.detector)
+  const out = await run(models.detector, models.Tensor, toInput(frame, region, side), side)
   const dets = out['dets']!.data as Float32Array
   const labels = out['labels']!.data as Float32Array
   const classes = out['labels']!.dims[2]!
@@ -92,7 +99,8 @@ export async function detect(models: Models, frame: Frame, minPerson = 0.4, minB
 
 /** Body postures inside a region. A tight region is what makes far away players readable. */
 export async function readPoses(models: Models, frame: Frame, region: Box = whole(frame), minScore = 0.3): Promise<Pose[]> {
-  const out = await run(models.pose, models.Tensor, toInput(frame, region, POSE_SIZE), POSE_SIZE)
+  const side = sideOf(models.pose)
+  const out = await run(models.pose, models.Tensor, toInput(frame, region, side), side)
   const dets = out['dets']!.data as Float32Array
   const labels = out['labels']!.data as Float32Array
   const kps = out['keypoints']!.data as Float32Array

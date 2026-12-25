@@ -3,6 +3,12 @@ name: App para Android y iPhone
 # A mano o con una etiqueta: compilar para iPhone gasta minutos de macOS.
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Mac donde compilar la de iPhone. La Intel sirve cuando GitHub no tiene libres las otras.
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
   push:
     tags: ["v*"]
 
@@ -58,7 +64,7 @@ jobs:
 
   iphone:
     name: iPhone (simulador y aparato, sin firma)
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac || 'macos-26' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -86,7 +92,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -workspace doce.xcworkspace -scheme doce -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build | xcbeautify
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO build | xcbeautify
       # Las pantallas de la ficha de la tienda salen de la app de verdad.
       - name: Abrir la app y sacar las pantallas
         run: bash apps/mobile/scripts/pantallas-iphone.sh apps/mobile/ios/build/Build/Products/Release-iphonesimulator/doce.app

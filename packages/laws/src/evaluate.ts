@@ -96,20 +96,30 @@ export function evaluate(belief: Belief, guidance: Guidance = GUIDANCE.ifab): Ve
   const options = group(items)
   const h = entropy(options)
 
+  // The same sum as above, split by the values of each fact. Adding numbers by position keeps it quick: it runs on phones.
+  const place = new Map(options.map((o, i) => [key(o), i]))
+  const at = items.map((i) => place.get(key(i.ruling))!)
   const swings: Swing[] = []
   for (const name of Object.keys(FACTS) as FactName[]) {
-    const p = distribution(name, belief) as Record<string, number>
-    const open = Object.entries(p).filter(([, w]) => w > 0)
+    const open = Object.entries(distribution(name, belief) as Record<string, number>).filter(([, w]) => w > 0)
     if (open.length < 2) continue
+    const sums = new Map(open.map(([value]) => [value, new Float64Array(options.length)]))
+    for (let i = 0; i < items.length; i++) {
+      const row = sums.get(items[i]!.world[name])
+      if (row) row[at[i]!]! += items[i]!.weight
+    }
     const outcomes: Swing['outcomes'] = []
     let left = 0
-    for (const [value] of open) {
-      const some = items.filter((i) => i.world[name] === value)
-      const w = some.reduce((s, i) => s + i.weight, 0)
+    for (const [value, row] of sums) {
+      const w = row.reduce((s, v) => s + v, 0)
       if (w <= 0) continue
-      const g = group(some)
-      left += w * entropy(g)
-      outcomes.push({ value, probability: w, best: g[0]! })
+      let top = 0
+      for (let i = 0; i < row.length; i++) {
+        const p = row[i]! / w
+        if (p > 0) left -= w * p * Math.log2(p)
+        if (row[i]! > row[top]!) top = i
+      }
+      outcomes.push({ value, probability: w, best: { ...options[top]!, probability: row[top]! / w } })
     }
     const gain = h - left
     if (gain > 1e-6) swings.push({ fact: name, weight: h > 0 ? gain / h : 0, outcomes })

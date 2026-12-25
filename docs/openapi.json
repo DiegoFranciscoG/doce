@@ -1,0 +1,1033 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "doce",
+    "version": "1.0.0",
+    "description": "Rates football plays with the Laws of the Game."
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Verdict": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "restart": {
+                  "type": "string"
+                },
+                "card": {
+                  "type": "string"
+                },
+                "against": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "probability": {
+                  "type": "number"
+                },
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "says": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "says",
+                      "source",
+                      "url"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "restart",
+                "card",
+                "against",
+                "probability",
+                "references"
+              ]
+            }
+          },
+          "doubt": {
+            "type": "number"
+          },
+          "question": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "fact": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "fact",
+              "values"
+            ]
+          },
+          "review": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "right": {
+                "type": "number"
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "band": {
+                "type": "string",
+                "enum": [
+                  "green",
+                  "orange",
+                  "red"
+                ]
+              },
+              "reviewable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "right",
+              "level",
+              "band",
+              "reviewable"
+            ]
+          },
+          "similar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "round": {
+                  "type": "string"
+                },
+                "home": {
+                  "type": "string"
+                },
+                "away": {
+                  "type": "string"
+                },
+                "minute": {
+                  "type": "string"
+                },
+                "call": {
+                  "type": "string"
+                },
+                "refereeWasRight": {
+                  "type": "boolean"
+                },
+                "votes": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "likeness": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "round",
+                "home",
+                "away",
+                "minute",
+                "call",
+                "refereeWasRight",
+                "votes",
+                "why",
+                "source",
+                "likeness"
+              ]
+            }
+          }
+        },
+        "required": [
+          "options",
+          "doubt",
+          "question",
+          "review",
+          "similar"
+        ]
+      },
+      "Facts": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "challenge",
+              "hold",
+              "push",
+              "arm",
+              "violence",
+              "handball",
+              "simulation",
+              "none"
+            ]
+          },
+          "contact": {
+            "type": "string",
+            "enum": [
+              "no",
+              "light",
+              "clear"
+            ]
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "ballFirst": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "manner": {
+            "type": "string",
+            "enum": [
+              "fair",
+              "careless",
+              "reckless",
+              "excessive"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "offender",
+              "both",
+              "opponent"
+            ]
+          },
+          "playingBall": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "place": {
+            "type": "string",
+            "enum": [
+              "area",
+              "outside"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "defending",
+              "attacking"
+            ]
+          },
+          "chance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "promising",
+              "obvious"
+            ]
+          },
+          "arm": {
+            "type": "string",
+            "enum": [
+              "shoulder",
+              "tucked",
+              "natural",
+              "away",
+              "unnatural"
+            ]
+          },
+          "deliberate": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "deflection": {
+            "type": "string",
+            "enum": [
+              "none",
+              "slight",
+              "clear"
+            ]
+          },
+          "avoidable": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "scored": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "goalkeeper": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "booked": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "live": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "example": {
+          "action": "challenge",
+          "place": "area",
+          "contact": "clear",
+          "ballFirst": "no"
+        }
+      },
+      "Call": {
+        "type": "object",
+        "properties": {
+          "restart": {
+            "type": "string",
+            "enum": [
+              "penalty",
+              "directFreeKick",
+              "indirectFreeKick",
+              "playOn"
+            ]
+          },
+          "card": {
+            "type": "string",
+            "enum": [
+              "none",
+              "yellow",
+              "red"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "What the referee gave on the pitch.",
+        "example": {
+          "restart": "playOn",
+          "card": "none"
+        }
+      },
+      "Angles": {
+        "type": "object",
+        "properties": {
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "youtube": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "off",
+              "spent",
+              "failed"
+            ]
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "channel": {
+                  "type": "string"
+                },
+                "published": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "embed": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "fit": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "channel",
+                "published",
+                "url",
+                "embed",
+                "fit"
+              ]
+            }
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "searchHere": {
+                  "type": "boolean"
+                },
+                "why": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "search": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "searchHere",
+                "why",
+                "source",
+                "search"
+              ]
+            }
+          }
+        },
+        "required": [
+          "words",
+          "youtube",
+          "videos",
+          "networks"
+        ]
+      },
+      "ShareInput": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "$ref": "#/components/schemas/Facts"
+          },
+          "call": {
+            "$ref": "#/components/schemas/Call"
+          },
+          "guidance": {
+            "type": "string",
+            "enum": [
+              "ifab",
+              "rfef",
+              "premier"
+            ],
+            "default": "ifab",
+            "description": "Whose instructions to referees to follow: ifab for the Laws alone, premier for England and rfef for Spain."
+          },
+          "competition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 20,
+            "default": null
+          },
+          "home": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 2,
+            "maxLength": 60,
+            "default": null
+          },
+          "away": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 2,
+            "maxLength": 60,
+            "default": null
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "default": null
+          },
+          "minute": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 130,
+            "default": null
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "maxItems": 6,
+            "default": []
+          }
+        },
+        "required": [
+          "facts",
+          "call"
+        ],
+        "additionalProperties": false
+      },
+      "Share": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "facts": {
+            "$ref": "#/components/schemas/Facts"
+          },
+          "call": {
+            "$ref": "#/components/schemas/Call"
+          },
+          "guidance": {
+            "type": "string"
+          },
+          "competition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "home": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "away": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "minute": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "facts",
+          "call",
+          "guidance",
+          "competition",
+          "home",
+          "away",
+          "date",
+          "minute",
+          "links",
+          "createdAt",
+          "expiresAt"
+        ]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Is the service up?",
+        "responses": {
+          "200": {
+            "description": "It is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/competitions": {
+      "get": {
+        "summary": "Competitions with their teams, source and date",
+        "responses": {
+          "200": {
+            "description": "List of competitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/competitions/{id}": {
+      "get": {
+        "summary": "One competition with its matches",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z.0-9]{2,20}$"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Competition and matches",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown competition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verdicts": {
+      "post": {
+        "summary": "Apply the Laws to a set of facts",
+        "description": "Facts that are not given are filled with how often they happen in official rulings, and the answer says which one to ask next.",
+        "requestBody": {
+          "required": true,
+          "description": "Facts, what the referee gave and whose instructions to follow",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "facts": {
+                    "$ref": "#/components/schemas/Facts"
+                  },
+                  "call": {
+                    "$ref": "#/components/schemas/Call"
+                  },
+                  "guidance": {
+                    "type": "string",
+                    "enum": [
+                      "ifab",
+                      "rfef",
+                      "premier"
+                    ],
+                    "default": "ifab",
+                    "description": "Whose instructions to referees to follow: ifab for the Laws alone, premier for England and rfef for Spain."
+                  }
+                },
+                "required": [
+                  "facts"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Possible decisions with their probability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Verdict"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A fact is not in its closed list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/angles": {
+      "get": {
+        "summary": "Other videos that may show the same play",
+        "description": "Searches YouTube and gives the search page of the networks that do not let other programs search. A result is only a candidate: its title and date fit, nobody has checked that it is the same play.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60,
+              "example": "Arsenal FC"
+            },
+            "required": true,
+            "name": "home",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60,
+              "example": "Chelsea FC"
+            },
+            "required": true,
+            "name": "away",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2026-10-04"
+            },
+            "required": false,
+            "name": "date",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "penalty",
+                "foul",
+                "red",
+                "handball",
+                "goal"
+              ],
+              "default": "penalty"
+            },
+            "required": false,
+            "name": "what",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "required": false,
+            "name": "player",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "required": false,
+            "name": "country",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Candidates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Angles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A team is missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many searches in a minute",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shares": {
+      "post": {
+        "summary": "Save a verdict to share it",
+        "description": "Keeps the facts, the match and up to six public links for 90 days. It takes no video, no free text and nothing about who shares it.",
+        "requestBody": {
+          "required": true,
+          "description": "The verdict",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "deleteKey": {
+                      "type": "string"
+                    },
+                    "expiresAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleteKey",
+                    "expiresAt"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Something does not fit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many in a minute",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shares/{id}": {
+      "get": {
+        "summary": "Read a shared verdict",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z2-9]{8}$"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The verdict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Share"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "It does not exist or it expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a shared verdict",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z2-9]{8}$"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 60
+            },
+            "required": true,
+            "name": "x-delete-key",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "404": {
+            "description": "It does not exist or the key is not the one given when it was saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}

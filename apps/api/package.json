@@ -1,0 +1,25 @@
+{
+  "name": "@doce/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply doce --local && wrangler dev --ip 0.0.0.0 --port 8787",
+    "openapi": "node scripts/openapi.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@doce/angles": "1.0.0",
+    "@doce/competitions": "1.0.0",
+    "@doce/laws": "1.0.0",
+    "@doce/rulings": "1.0.0",
+    "@hono/zod-openapi": "1.7.0",
+    "hono": "5.0.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "wrangler": "4.177.0"
+  }
+}

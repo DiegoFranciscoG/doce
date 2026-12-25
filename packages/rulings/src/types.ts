@@ -1,3 +1,5 @@
+import type { Belief } from '@doce/laws'
+
 export type CallKind =
   | 'penaltyGiven'
   | 'penaltyNotGiven'
@@ -35,3 +37,12 @@ export interface OfficialRuling {
 
 /** The body thinks the referee got it right on the pitch. */
 export const callWasRight = (r: OfficialRuling) => r.onField.right > r.onField.wrong
+
+export interface RulingsFile {
+  body: string
+  season: string
+  rounds: number[]
+  /** How often each fact shows up in these plays: the starting odds when nobody has answered anything. */
+  prior: Belief
+  rulings: OfficialRuling[]
+}

@@ -3,8 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@doce/laws": "1.0.0" },
-  "devDependencies": { "@doce/competitions": "1.0.0" },
-  "scripts": { "test": "vitest run", "typecheck": "tsc -p .", "measure": "node src/measure.ts" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./data": "./data/rulings.json"
+  },
+  "dependencies": {
+    "@doce/laws": "1.0.0"
+  },
+  "devDependencies": {
+    "@doce/competitions": "1.0.0"
+  },
+  "scripts": {
+    "build:data": "node scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "measure": "node src/measure.ts"
+  }
 }

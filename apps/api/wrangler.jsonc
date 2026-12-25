@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "doce",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../mobile/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/j/*"]
+  },
+  "d1_databases": [
+    // The id is filled in when the database is created: see docs/publicar.md.
+    { "binding": "DB", "database_name": "doce", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1201", "simple": { "limit": 30, "period": 60 } }],
+  "triggers": { "crons": ["17 9 * * *"] },
+  "vars": {
+    "DATA_URL": "https://raw.githubusercontent.com/DiegoFranciscoG/doce/datos"
+  }
+}

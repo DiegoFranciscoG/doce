@@ -4,7 +4,7 @@
 |---|---|---|
 | Código de doce | [MIT](../LICENSE) | |
 | [RF-DETR Nano y Keypoint Preview](https://github.com/roboflow/rf-detr) | Apache 2.0 | Los modelos viajan con la app, exportados a ONNX y a 8 bits |
-| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | MIT | Los ejecuta |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | MIT | Los ejecuta. En iPhone sale del [paquete que Microsoft publica en NuGet](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.3), porque cerró la descarga que usaba CocoaPods |
 | [openfootball](https://github.com/openfootball) | Dominio público (CC0) | Competiciones, equipos y partidos |
 | Fallos del panel de la Premier League | Documentos públicos de la liga | Resumen propio de los hechos y los votos, con enlace a cada documento. No se copia su texto |
 | Manual de la federación española | Su reproducción pide permiso | Solo se enlaza y se resume |

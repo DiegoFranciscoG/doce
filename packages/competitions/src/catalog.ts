@@ -10,6 +10,8 @@ export interface Entry {
   path: string
   /** Seasons that start and end in different years are written 2026-27. */
   split: boolean
+  /** Second file with the final stages, when they are kept apart. */
+  also?: string
 }
 
 const e = (id: string, name: string, country: string, region: Region, repo: string, path: string, split = true): Entry => ({ id, name, country, region, repo, path, split })
@@ -48,5 +50,5 @@ export const CATALOG: Entry[] = [
   e('us.1', 'MLS', 'Estados Unidos', 'CONCACAF', 'world', 'north-america/major-league-soccer/{y}_mls.txt', false),
   e('concacaf.cl', 'Copa de Campeones', 'Concacaf', 'CONCACAF', 'world', 'north-america/champions-league/{y}_concacafcl.txt', false),
   e('jp.1', 'J1 League', 'Japón', 'AFC', 'world', 'asia/japan/{y}_jp1.txt', false),
-  e('world', 'Copa del Mundo', 'Selecciones', 'Mundial', 'worldcup', '2026--canada-usa-mexico/cup.txt', false),
+  { ...e('world', 'Copa del Mundo', 'Selecciones', 'Mundial', 'worldcup', '2026--canada-usa-mexico/cup.txt', false), also: '2026--canada-usa-mexico/cup_finals.txt' },
 ]

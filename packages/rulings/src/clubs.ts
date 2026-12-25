@@ -1,0 +1,23 @@
+/** Codes the panel uses in its tables, with the name the competition file gives to each club. */
+export const PREMIER_CLUBS: Record<string, string> = {
+  ARS: 'Arsenal FC',
+  AVL: 'Aston Villa FC',
+  BHA: 'Brighton & Hove Albion FC',
+  BOU: 'AFC Bournemouth',
+  BRE: 'Brentford FC',
+  CHE: 'Chelsea FC',
+  COV: 'Coventry City FC',
+  CRY: 'Crystal Palace FC',
+  EVE: 'Everton FC',
+  FUL: 'Fulham FC',
+  HUL: 'Hull City AFC',
+  IPS: 'Ipswich Town FC',
+  LEE: 'Leeds United FC',
+  LIV: 'Liverpool FC',
+  MCI: 'Manchester City FC',
+  MUN: 'Manchester United FC',
+  NEW: 'Newcastle United FC',
+  NFO: 'Nottingham Forest FC',
+  SUN: 'Sunderland AFC',
+  TOT: 'Tottenham Hotspur FC',
+}

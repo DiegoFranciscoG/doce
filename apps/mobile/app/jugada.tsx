@@ -137,7 +137,7 @@ export default function PlayScreen() {
       {flow.done ? (
         <VerdictView verdict={flow.verdict} call={call} belief={belief} beside={wide} />
       ) : (
-        <Body>{`Responde ${flow.questions.length === 1 ? 'dónde y qué pasó' : 'la pregunta que falta'} y sale la decisión.`}</Body>
+        <Body>{flow.questions.length === 1 ? 'Responde dónde y qué pasó y sale la decisión.' : 'Sigue respondiendo. Solo pregunto lo que puede cambiar la decisión.'}</Body>
       )}
       {flow.done && !hasCall(call) && <Small>Marca qué cobró el árbitro para saber si acertó.</Small>}
       {flow.done && <CameraSearch />}

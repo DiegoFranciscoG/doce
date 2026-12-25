@@ -21,7 +21,12 @@ export function VerdictView({ verdict, call, belief, hide, beside }: { verdict: 
   const others = verdict.options.slice(1).filter((o) => o.probability >= 0.05).slice(0, 3)
   const checked = hasCall(call) ? review(verdict, call) : null
   const near = similar(RULINGS.rulings.filter((r) => r.id !== hide), belief, 3).filter((s) => s.likeness > 0.6)
-  const swings = verdict.swings.filter((s) => s.weight > 0.1 && new Set(s.outcomes.map((o) => decision(o.best))).size > 1).slice(0, 2)
+  // Only the answers that lead somewhere else: the others change nothing.
+  const swings = verdict.swings
+    .filter((s) => s.weight > 0.1)
+    .map((s) => ({ ...s, outcomes: s.outcomes.filter((o) => decision(o.best) !== decision(best)) }))
+    .filter((s) => s.outcomes.length > 0)
+    .slice(0, 2)
 
   return (
     <View style={{ gap: 36 }}>

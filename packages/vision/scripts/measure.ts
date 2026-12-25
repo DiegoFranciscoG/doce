@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { evaluate } from '@doce/laws'
 import { officialPrior, parsePremier } from '@doce/rulings'
-import { gather, interpret, join, moments, shots, type Reading } from '../src/index.ts'
+import { gather, interpret, join, kits, moments, sameMatch, shots, type Kit, type Reading } from '../src/index.ts'
 import { openClip } from '../src/node.ts'
 import { ANNOTATED, listClips, loadModels, readLabels, samplesFolder, snapshotsOf } from './samples.ts'
 
@@ -18,11 +18,13 @@ const prior = officialPrior(rulings).belief
 const first: number[] = []
 const three: number[] = []
 const plays = new Map<string, Reading[]>()
+const seen: { play: string; kits: Kit[] }[] = []
 let unread = 0
 
 for (const clip of listClips(folder)) {
   if (!labels[clip.play]) continue
   const snaps = await snapshotsOf(models, clip)
+  seen.push({ play: clip.play, kits: kits(snaps) })
   const parts = shots(snaps)
   const found = moments(parts)
   const errors = found.map((d) => Math.abs(d.time - ANNOTATED))
@@ -56,3 +58,8 @@ console.log(`moment, first guess: ${near(first)} within 0.5 s, median error ${mi
 console.log(`moment, best of three: ${near(three)} within 0.5 s, median error ${middle(three)} s`)
 console.log(`clips where the bodies cannot be read: ${unread}`)
 console.log(`foul or not, video alone, most likely answer: ${right} of ${plays.size} right; at least 70 % sure in ${sure}`)
+
+const pairs = seen.flatMap((a, i) => seen.slice(i + 1).map((b) => ({ same: a.play === b.play, says: sameMatch(a.kits, b.kits) })))
+const count = (same: boolean, says: string) => pairs.filter((p) => p.same === same && p.says === says).length
+for (const same of [true, false])
+  console.log(`${pairs.filter((p) => p.same === same).length} pairs of ${same ? 'the same play' : 'different plays'}: ${count(same, 'same')} same, ${count(same, 'unsure')} unsure, ${count(same, 'different')} different`)

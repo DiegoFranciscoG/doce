@@ -5,9 +5,9 @@
 import { readFileSync } from 'node:fs'
 import { evaluate } from '@doce/laws'
 import { officialPrior, parsePremier } from '@doce/rulings'
-import { gather, interpret, join, kits, moments, sameMatch, shots, type Kit, type Reading } from '../src/index.ts'
+import { findMoments, join, sameMatch, studyMoment, type Kit, type Reading } from '../src/index.ts'
 import { openClip } from '../src/node.ts'
-import { ANNOTATED, listClips, loadModels, readLabels, samplesFolder, snapshotsOf } from './samples.ts'
+import { ANNOTATED, listClips, loadModels, readLabels, samplesFolder } from './samples.ts'
 
 const folder = samplesFolder()
 const labels = readLabels(folder)
@@ -23,21 +23,17 @@ let unread = 0
 
 for (const clip of listClips(folder)) {
   if (!labels[clip.play]) continue
-  const snaps = await snapshotsOf(models, clip)
-  seen.push({ play: clip.play, kits: kits(snaps) })
-  const parts = shots(snaps)
-  const found = moments(parts)
-  const errors = found.map((d) => Math.abs(d.time - ANNOTATED))
+  const source = await openClip(clip.path)
+  const found = await findMoments(models, source)
+  seen.push({ play: clip.play, kits: found.kits })
+  const errors = found.moments.map((d) => Math.abs(d.time - ANNOTATED))
   first.push(errors[0] ?? Infinity)
   three.push(Math.min(Infinity, ...errors))
   // The candidate closest to the annotation stands for the one a person would tap.
-  const duel = found.sort((a, b) => Math.abs(a.time - ANNOTATED) - Math.abs(b.time - ANNOTATED))[0]
-  const shot = duel && parts.find((p) => duel.time >= p[0]!.time && duel.time <= p.at(-1)!.time)
-  if (!duel || !shot) continue
-  const evidence = await gather(models, await openClip(clip.path), shot, duel)
-  const reading = interpret(evidence, prior)
-  if (reading.trust < 0.3) unread++
-  plays.set(clip.play, [...(plays.get(clip.play) ?? []), reading])
+  const time = found.moments.sort((a, b) => Math.abs(a.time - ANNOTATED) - Math.abs(b.time - ANNOTATED))[0]?.time
+  const study = time === undefined ? null : await studyMoment(models, source, time, prior)
+  if (!study || study.reading.trust < 0.3) unread++
+  if (study) plays.set(clip.play, [...(plays.get(clip.play) ?? []), study.reading])
 }
 
 let right = 0

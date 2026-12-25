@@ -264,8 +264,8 @@ export async function gather(models: Models, source: FrameSource, shot: Snapshot
   const to = duel.time + after
   const boxesA = follow(shot, duel, 'a', from, to)
   const boxesB = follow(shot, duel, 'b', from, to)
-  // Every frame close to the moment, one out of two later on: falling is slow, touching is not.
-  const wanted = shot.filter((s, i) => s.time >= from - 1e-6 && s.time <= to + 1e-6 && (Math.abs(s.time - duel.time) < 0.25 || i % 2 === 0))
+  // Every frame close to the moment, one out of three later on: falling is slow, touching is not.
+  const wanted = shot.filter((s, i) => s.time >= from - 1e-6 && s.time <= to + 1e-6 && (Math.abs(s.time - duel.time) < 0.25 || i % 3 === 0))
   const steps: Step[] = []
   for (const [n, s] of wanted.entries()) {
     const boxA = boxesA.get(s.time)

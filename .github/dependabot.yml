@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/modelos]
+    schedule: { interval: monthly }
+    groups: { acciones: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { codigo: { patterns: ["*"] } }
+  - package-ecosystem: pip
+    directory: /lab/models
+    schedule: { interval: monthly }
+    groups: { modelos: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directory: /apps/api
+    schedule: { interval: monthly }
+    groups: { imagenes: { patterns: ["*"] } }

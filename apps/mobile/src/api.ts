@@ -4,8 +4,12 @@ import type { Call } from '@doce/laws'
 import { isWeb } from './theme'
 import type { Facts } from './flow'
 
-/** The web version lives next to its API. The phone needs the whole address, set when the app is built. */
-const ROOT = process.env.EXPO_PUBLIC_API ?? (isWeb ? '' : null)
+/**
+ * The web version lives next to its API. The phone needs the whole address, set when the app is built.
+ * "none" is for a copy of the web without a service behind it: what needs one is not offered there.
+ */
+const SET = process.env.EXPO_PUBLIC_API
+const ROOT = SET === 'none' ? null : SET || (isWeb ? '' : null)
 const DATA = process.env.EXPO_PUBLIC_DATA ?? 'https://raw.githubusercontent.com/DiegoFranciscoG/doce/datos'
 
 export interface FoundVideo {

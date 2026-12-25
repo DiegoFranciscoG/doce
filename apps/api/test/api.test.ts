@@ -169,3 +169,9 @@ test('the published description matches the code', async () => {
   const live = await (await app.request('/v1/openapi.json', {}, env)).json()
   expect(live).toEqual(JSON.parse(readFileSync(join(import.meta.dirname, '../../../docs/openapi.json'), 'utf8')))
 })
+
+test('only the pages written in the settings may call it from a browser', async () => {
+  const ask = async (origin: string) => (await app.request('/v1/health', { headers: { origin } }, { ...env, WEB_ORIGINS: 'https://one.example https://two.example' })).headers.get('access-control-allow-origin')
+  expect(await ask('https://two.example')).toBe('https://two.example')
+  expect(await ask('https://other.example')).toBeNull()
+})

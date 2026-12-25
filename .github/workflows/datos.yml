@@ -1,0 +1,42 @@
+name: Datos del día
+
+# Cada madrugada vuelve a leer las competiciones, sus equipos y sus partidos, y los deja en la rama "datos".
+# La app y el servidor leen de ahí, así que se actualizan sin publicar una versión nueva.
+on:
+  schedule:
+    - cron: "41 9 * * *" # 04:41 en Ecuador
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packages/competitions/**", "packages/rulings/data/**", ".github/workflows/datos.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  leer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # Se parte de lo publicado ayer. Si una fuente falla, esa competición conserva su última lista buena.
+      - name: Traer lo de ayer
+        run: |
+          if git fetch --quiet --depth 1 origin datos; then
+            git show origin/datos:competitions.json > packages/competitions/data/competitions.json
+            git archive origin/datos fixtures | tar -x -C packages/competitions/data
+          fi
+      - name: Leer las fuentes
+        run: npm run build:data -w @doce/competitions | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Lo leído tiene sentido
+        run: npm test -w @doce/competitions
+      - name: Publicar en la rama "datos"
+        run: node packages/competitions/scripts/publish.ts

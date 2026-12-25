@@ -15,6 +15,7 @@ const SITE = process.env.EXPO_PUBLIC_SITE ?? (isWeb && typeof location !== 'unde
 export function ShareBox() {
   const { facts, call, guidance, match, link } = usePlay()
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle')
+  const [copied, setCopied] = useState(false)
   const [saved, setSaved] = useState<{ url: string; until: string } | null>(null)
   if (!hasApi) return null
 
@@ -39,6 +40,12 @@ export function ShareBox() {
     }
   }
 
+  async function send(url: string) {
+    if (!isWeb) return void Share.share({ message: url })
+    await Clipboard.setStringAsync(url)
+    setCopied(true)
+  }
+
   return (
     <Zone>
       <Ask>Mándala a quien no te cree</Ask>
@@ -48,7 +55,7 @@ export function ShareBox() {
       {saved && (
         <View style={styles.row}>
           <Small selectable>{saved.url}</Small>
-          <Button kind="plain" onPress={() => (isWeb ? Clipboard.setStringAsync(saved.url) : Share.share({ message: saved.url }))}>{isWeb ? 'Copiar enlace' : 'Compartir enlace'}</Button>
+          <Button kind="plain" onPress={() => void send(saved.url)}>{!isWeb ? 'Compartir enlace' : copied ? 'Enlace copiado' : 'Copiar enlace'}</Button>
         </View>
       )}
     </Zone>

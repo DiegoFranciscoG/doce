@@ -1,0 +1,50 @@
+name: Medir con jugadas calificadas
+
+# Solo a mano y solo con la clave que da SoccerNet a quien firma su acuerdo (secreto SOCCERNET_KEY).
+# Los videos viven en la carpeta temporal de esta máquina y desaparecen con ella: no se guardan, no se suben
+# y no aparecen en el registro. Lo único que sale es el total.
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: Conjunto de jugadas
+        type: choice
+        options: [test, valid]
+        default: test
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      SOCCERNET_KEY: ${{ secrets.SOCCERNET_KEY }}
+    steps:
+      - name: Está la clave
+        run: '[ -n "$SOCCERNET_KEY" ] || { echo "::error::Falta el secreto SOCCERNET_KEY. Ver docs/precision.md"; exit 1; }'
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: ./.github/actions/modelos
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg p7zip-full
+      - name: Traer las jugadas a la carpeta temporal
+        env:
+          SPLIT: ${{ inputs.split }}
+        run: |
+          pip install --disable-pip-version-check SoccerNet==0.2.0
+          python lab/soccernet/download.py "$SPLIT" "$RUNNER_TEMP/mvfoul"
+      - name: Medir
+        run: SAMPLES="$RUNNER_TEMP/mvfoul/plays" node packages/vision/scripts/measure.ts | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Borrar los videos
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/mvfoul"

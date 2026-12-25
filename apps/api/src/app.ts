@@ -33,7 +33,10 @@ export const app = new OpenAPIHono<{ Bindings: Env }>({
   },
 })
 
-app.use('/v1/*', cors({ origin: '*', allowMethods: ['GET', 'POST', 'DELETE'], maxAge: 86_400 }), secureHeaders())
+/** The web lives next to this service. Any other page that may call it is written in WEB_ORIGINS; the phone apps send no origin. */
+const allowed = (origin: string, c: { env: Env }) => (c.env.WEB_ORIGINS?.split(' ').includes(origin) ? origin : null)
+
+app.use('/v1/*', cors({ origin: allowed, allowMethods: ['GET', 'POST', 'DELETE'], maxAge: 86_400 }), secureHeaders())
 app.onError((error, c) => {
   console.error(error)
   return c.json({ error: 'No se pudo completar. Intenta otra vez en un momento.' }, 500)

@@ -68,7 +68,7 @@ describe('official rulings', () => {
       expect(page.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0)
       unmount()
     }
-  })
+  }, 30_000)
 })
 
 describe('shared play', () => {

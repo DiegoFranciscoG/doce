@@ -1,0 +1,97 @@
+name: App para Android y iPhone
+
+# A mano o con una etiqueta: compilar para iPhone gasta minutos de macOS.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: "1"
+  EXPO_PUBLIC_API: ${{ vars.API_URL }}
+
+jobs:
+  android:
+    name: Android (APK de prueba y paquete para la tienda)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: ./.github/actions/modelos
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci --no-audit --no-fund
+      - name: Crear el proyecto de Android
+        run: |
+          npm run assets -w @doce/mobile
+          npx expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      # Con la firma de prueba que trae la plantilla: sirve para instalar y probar, no para la tienda.
+      - name: APK de prueba
+        run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+        working-directory: apps/mobile/android
+      - name: Los permisos son solo los declarados
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
+          "$tools/aapt2" dump permissions apps/mobile/android/app/build/outputs/apk/release/app-release.apk | tee /tmp/permisos.txt
+          ! grep -E "CAMERA|RECORD_AUDIO|READ_MEDIA|EXTERNAL_STORAGE|LOCATION|AD_ID" /tmp/permisos.txt
+      - name: Paquete para la tienda, sin firmar
+        run: ./gradlew :app:bundleRelease --no-daemon
+        working-directory: apps/mobile/android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: doce-android
+          path: |
+            apps/mobile/android/app/build/outputs/apk/release/*.apk
+            apps/mobile/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+  iphone:
+    name: iPhone (simulador y aparato, sin firma)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: ./.github/actions/modelos
+      - run: npm ci --no-audit --no-fund
+      - name: Crear el proyecto de Xcode
+        run: |
+          npm run assets -w @doce/mobile
+          npx expo prebuild --platform ios --no-install
+          cd ios && pod install
+        working-directory: apps/mobile
+      - name: Compilar para un iPhone real
+        working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild -workspace doce.xcworkspace -scheme doce -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | xcbeautify
+      - name: Compilar para el simulador
+        working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild -workspace doce.xcworkspace -scheme doce -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build | xcbeautify
+      # Las pantallas de la ficha de la tienda salen de la app de verdad.
+      - name: Abrir la app y sacar las pantallas
+        run: bash apps/mobile/scripts/pantallas-iphone.sh apps/mobile/ios/build/Build/Products/Release-iphonesimulator/doce.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: doce-iphone-pantallas
+          path: pantallas
+          if-no-files-found: error

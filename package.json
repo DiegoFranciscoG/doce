@@ -10,12 +10,25 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "models": "python3 lab/models/build.py",
+    "build": "npm run build:web -w @doce/mobile",
+    "dev": "npm run dev -w @doce/api"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.23"
+    },
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }

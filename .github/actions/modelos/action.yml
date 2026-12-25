@@ -1,0 +1,20 @@
+name: Modelos
+description: Deja en models/ los dos modelos que usa la app. Los arma una vez y después los toma de la caché.
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@v5
+      with:
+        path: models
+        key: modelos-${{ hashFiles('lab/models/build.py', 'lab/models/requirements.txt') }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        pip install --disable-pip-version-check -r lab/models/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+        python lab/models/build.py
+        rm -rf lab/models/.cache

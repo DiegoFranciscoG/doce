@@ -1,0 +1,58 @@
+name: Publicar la web
+
+# Publica en GitHub Pages después de un CI en verde.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: ./.github/actions/modelos
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Armar la web para /doce
+        env:
+          WEB_BASE: /doce
+          EXPO_PUBLIC_SITE: https://diegofranciscog.github.io/doce
+          # Dirección del servidor, cuando exista: Settings > Secrets and variables > Actions > Variables.
+          EXPO_PUBLIC_API: ${{ vars.API_URL || 'none' }}
+        run: |
+          npm run build:web -w @doce/mobile
+          npm run check:web -w @doce/mobile
+          cp apps/mobile/dist/+not-found.html apps/mobile/dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/mobile/dist
+
+  desplegar:
+    needs: construir
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.paginas.outputs.page_url }}
+    steps:
+      - id: paginas
+        uses: actions/deploy-pages@v4

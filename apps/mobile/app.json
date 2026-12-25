@@ -6,12 +6,11 @@
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "backgroundColor": "#CFE2F1",
     "ios": {
       "bundleIdentifier": "io.github.diegofranciscog.doce",
       "buildNumber": "1",
       "supportsTablet": true,
+      "userInterfaceStyle": "light",
       "config": { "usesNonExemptEncryption": false },
       "infoPlist": { "CFBundleDevelopmentRegion": "es", "CFBundleAllowMixedLocalizations": true },
       "privacyManifests": {
@@ -47,11 +46,10 @@
     "plugins": [
       "expo-router",
       "expo-video",
-      ["expo-image-picker", { "photosPermission": false, "cameraPermission": false, "microphonePermission": false }],
+      ["expo-image-picker", { "photosPermission": "doce abre solo el video que eliges y lo analiza en tu iPhone, sin subirlo.", "cameraPermission": "doce no graba: solo abre videos que ya están en tu iPhone.", "microphonePermission": false }],
       ["expo-splash-screen", { "backgroundColor": "#16307F", "image": "./assets/splash.png", "imageWidth": 180 }],
       ["expo-font", { "fonts": ["./assets/fonts/DelaGothicOne_400Regular.ttf", "./assets/fonts/SchibstedGrotesk_400Regular.ttf", "./assets/fonts/SchibstedGrotesk_600SemiBold.ttf", "./assets/fonts/SchibstedGrotesk_800ExtraBold.ttf"] }],
-      ["expo-build-properties", { "ios": { "deploymentTarget": "16.4" }, "android": { "minSdkVersion": 26 } }]
-    ],
-    "experiments": { "baseUrl": "" }
+      ["expo-build-properties", { "ios": { "deploymentTarget": "16.4" }, "android": { "minSdkVersion": 28 } }]
+    ]
   }
 }

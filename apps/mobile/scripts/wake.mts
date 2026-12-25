@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { JSDOM, VirtualConsole } from 'jsdom'
 
 const root = join(import.meta.dirname, '../dist')
-const base = process.env.EXPO_BASE_URL ?? ''
+const base = process.env.WEB_BASE ?? ''
 const TYPES: Record<string, string> = { html: 'text/html', js: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg' }
 
 const server = createServer((req, res) => {

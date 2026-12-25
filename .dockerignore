@@ -1,0 +1,12 @@
+.git
+.wrangler
+**/node_modules
+**/dist
+**/coverage
+.env
+models
+lab
+docs/img
+apps/mobile/assets
+apps/mobile/public
+apps/mobile/modules

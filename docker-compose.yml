@@ -1,0 +1,20 @@
+# El servidor con su base de datos, para probar sin cuentas en ningún lado.
+#   docker compose up --build
+services:
+  api:
+    image: doce-api:1.0.0
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      YOUTUBE_KEY: ${YOUTUBE_KEY:-}
+      WEB_ORIGINS: ${WEB_ORIGINS:-http://localhost:8081}
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - datos:/app/apps/api/.wrangler
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  datos:
